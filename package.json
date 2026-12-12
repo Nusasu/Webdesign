@@ -1,0 +1,19 @@
+{
+  "name": "agritech-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-first, fast-loading marketing site for an agritech venture.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs && tailwindcss -i src/styles/main.css -o dist/styles/main.css --minify",
+    "preview": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
