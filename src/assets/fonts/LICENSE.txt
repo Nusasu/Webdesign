@@ -1,0 +1,2 @@
+Michroma: Copyright 2011 The Michroma Project Authors. Jost: Copyright 2020 The Jost Project Authors.
+Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org

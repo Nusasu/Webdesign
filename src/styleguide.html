@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design tokens | Agritech</title>
+  <title>Design tokens | Nusa Subur</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1F3D2B">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#010C1E">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -14,72 +15,78 @@
   <main id="main" class="section">
     <div class="container-page space-y-16">
       <header>
-        <p class="text-sm font-semibold uppercase tracking-wider text-soil-700">Internal reference</p>
-        <h1 class="text-h1 mt-2">Design tokens</h1>
-        <p class="mt-3 max-w-2xl text-muted">Colours, type and components defined in <code class="font-mono text-sm">src/styles/main.css</code>. Use these instead of one-off values so every page stays consistent.</p>
+        <p class="eyebrow">Internal reference</p>
+        <h1 class="mt-3 text-h1">Design tokens</h1>
+        <p class="mt-3 max-w-2xl text-mist">Brand colours, type and components from the Nusa Subur logo kit, defined in <code class="font-mono text-sm text-aqua">src/styles/main.css</code>. Use these instead of one-off values.</p>
       </header>
+
+      <section aria-labelledby="logos">
+        <h2 id="logos" class="text-h2">Logo</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="card flex items-center justify-center bg-navy-950 py-10"><img src="assets/brand/logo-white-text.svg" alt="Nusa Subur logo, white text" width="256" height="40" class="h-10 w-auto"></div>
+          <div class="card flex items-center justify-center border-line-light bg-cloud py-10"><img src="assets/brand/logo-dark-text.svg" alt="Nusa Subur logo, dark text" width="256" height="40" class="h-10 w-auto"></div>
+        </div>
+        <p class="mt-3 text-sm text-mist">White text on dark backgrounds, dark text on light. Files in <code class="font-mono">src/assets/brand/</code>.</p>
+      </section>
 
       <section aria-labelledby="colours">
         <h2 id="colours" class="text-h2">Colour</h2>
         <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-forest-900"></div><p class="p-3 text-sm"><b>forest-900</b><br>#1F3D2B</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-forest-700"></div><p class="p-3 text-sm"><b>forest-700</b><br>#2E5A3F</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-forest-100"></div><p class="p-3 text-sm"><b>forest-100</b><br>#DCE8DF</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-soil-700"></div><p class="p-3 text-sm"><b>soil-700</b><br>#6B4F35</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-sand"></div><p class="p-3 text-sm"><b>sand</b><br>#ECE4D4</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-paper border-b border-line"></div><p class="p-3 text-sm"><b>paper</b><br>#F7F5EF</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-ink"></div><p class="p-3 text-sm"><b>ink</b><br>#1A1F1B</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-harvest"></div><p class="p-3 text-sm"><b>harvest</b> (data)<br>#F2C14E</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-signal"></div><p class="p-3 text-sm"><b>signal</b> (data)<br>#7BD389</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-alert"></div><p class="p-3 text-sm"><b>alert</b> (data)<br>#C2410C</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-sky"></div><p class="p-3 text-sm"><b>sky</b> (data)<br>#2B6CB0</p></li>
-          <li class="card p-0 overflow-hidden"><div class="h-20 bg-whatsapp"></div><p class="p-3 text-sm"><b>whatsapp</b><br>#0B7A4B</p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-navy-950 border-b border-navy-700"></div><p class="p-3 text-sm"><b>navy-950</b> (background)<br><span class="text-mist">#010C1E</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-navy-900"></div><p class="p-3 text-sm"><b>navy-900</b><br><span class="text-mist">#061630</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-navy-800"></div><p class="p-3 text-sm"><b>navy-800</b> (cards)<br><span class="text-mist">#0B1D36</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-mist"></div><p class="p-3 text-sm"><b>mist</b> (text)<br><span class="text-mist">#A7B6CA</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-lime"></div><p class="p-3 text-sm"><b>lime</b><br><span class="text-mist">#C8F950</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-green"></div><p class="p-3 text-sm"><b>green</b><br><span class="text-mist">#8FF876</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-mint"></div><p class="p-3 text-sm"><b>mint</b><br><span class="text-mist">#36E9AF</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-teal"></div><p class="p-3 text-sm"><b>teal</b><br><span class="text-mist">#0DC4C8</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-cyan"></div><p class="p-3 text-sm"><b>cyan</b><br><span class="text-mist">#00B7E3</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-aqua"></div><p class="p-3 text-sm"><b>aqua</b> (tagline)<br><span class="text-mist">#8BE9F2</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-coral"></div><p class="p-3 text-sm"><b>coral</b> (data: down)<br><span class="text-mist">#FF8A65</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-whatsapp"></div><p class="p-3 text-sm"><b>whatsapp</b><br><span class="text-mist">#0B7A4B</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-cloud"></div><p class="p-3 text-sm"><b>cloud</b> (light sections)<br><span class="text-mist">#F3F6F9</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-slate"></div><p class="p-3 text-sm"><b>slate</b> (text on light)<br><span class="text-mist">#4A5B70</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-teal-700"></div><p class="p-3 text-sm"><b>teal-700</b> (links on light)<br><span class="text-mist">#00707F</span></p></li>
+          <li class="card overflow-hidden p-0"><div class="h-20 bg-linear-to-r from-lime via-mint to-cyan"></div><p class="p-3 text-sm"><b>leaf gradient</b><br><span class="text-mist">lime → mint → cyan</span></p></li>
         </ul>
       </section>
 
       <section aria-labelledby="type">
         <h2 id="type" class="text-h2">Type</h2>
         <div class="mt-6 space-y-4">
-          <p class="font-display text-display font-bold text-forest-900">Display: More yield per hectare</p>
-          <p class="font-display text-h1 font-bold text-forest-900">H1: Proven in the field</p>
-          <p class="font-display text-h2 font-bold text-forest-900">H2: How it works</p>
-          <p class="font-display text-h3 font-bold text-forest-900">H3: Soil moisture alerts</p>
-          <p class="max-w-prose">Body: Short sentences, concrete numbers, plain words. Growers skim on a phone between tasks, so lead with the result and keep each paragraph to two or three lines.</p>
-          <p class="text-muted max-w-prose">Muted: Supporting detail, captions, data sources.</p>
+          <p class="eyebrow">Eyebrow: Precision agrotech</p>
+          <p class="font-display text-display uppercase tracking-wider">Display</p>
+          <p class="font-display text-h1 uppercase tracking-wider">H1: Proven in the field</p>
+          <p class="font-display text-h2 uppercase tracking-wider">H2: How it works</p>
+          <p class="font-display text-h3 uppercase tracking-wider">H3: Soil moisture alerts</p>
+          <p class="font-display text-h2 uppercase tracking-wider text-gradient">Gradient text</p>
+          <p class="max-w-prose">Body (Jost): Short sentences, concrete numbers, plain words. Growers skim on a phone between tasks, so lead with the result and keep each paragraph to two or three lines.</p>
+          <p class="max-w-prose text-mist">Mist: Supporting detail, captions, data sources.</p>
         </div>
       </section>
 
-      <section aria-labelledby="metrics" class="rounded-card bg-forest-900 p-8 text-paper">
-        <h2 id="metrics" class="text-h2 text-paper">Metric block (example values)</h2>
+      <section aria-labelledby="metrics" class="card bg-navy-900 p-8">
+        <h2 id="metrics" class="text-h2">Metric block</h2>
         <dl class="mt-6 grid gap-8 sm:grid-cols-3">
-          <div><dt class="text-sm text-forest-100">Yield change</dt><dd class="metric text-harvest">+18%</dd></div>
-          <div><dt class="text-sm text-forest-100">Water saved</dt><dd class="metric text-signal">30%</dd></div>
-          <div><dt class="text-sm text-forest-100">Farms in trial</dt><dd class="metric text-paper">120</dd></div>
+          <div><dt class="text-sm text-mist">Yield change</dt><dd class="metric text-lime">+18%</dd></div>
+          <div><dt class="text-sm text-mist">Water saved</dt><dd class="metric text-mint">30%</dd></div>
+          <div><dt class="text-sm text-mist">Farms in trial</dt><dd class="metric text-cyan">120</dd></div>
         </dl>
-        <p class="mt-6 text-sm text-forest-100">Placeholder numbers. Replace with real field-trial data and cite the source.</p>
+        <p class="mt-6 text-sm text-mist">Example values only. Replace with real field-trial data and cite the source.</p>
       </section>
 
       <section aria-labelledby="buttons">
         <h2 id="buttons" class="text-h2">Buttons</h2>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a class="btn-primary" href="#">Book a demo</a>
+          <a class="btn-primary" href="#">Get a demo</a>
           <a class="btn-secondary" href="#">See field results</a>
           <a class="btn-whatsapp" href="#">Chat on WhatsApp</a>
         </div>
       </section>
 
-      <section aria-labelledby="cards">
-        <h2 id="cards" class="text-h2">Card</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          <article class="card">
-            <h3 class="text-h3">Card title</h3>
-            <p class="mt-2 text-muted">Use for features, case studies and trial results.</p>
-          </article>
-          <article class="card bg-sand border-transparent">
-            <h3 class="text-h3">Sand variant</h3>
-            <p class="mt-2 text-muted">For alternating sections or quotes.</p>
-          </article>
-        </div>
+      <section aria-labelledby="light" class="section-light rounded-card p-8">
+        <h2 id="light" class="text-h2">Light section</h2>
+        <p class="mt-3 max-w-prose text-slate">For long reading, tables and pricing. Dark screens are hard to read in direct sun, so use light sections for content growers need to study. <a href="#">Links use teal-700</a>.</p>
       </section>
     </div>
   </main>

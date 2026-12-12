@@ -1,9 +1,9 @@
-# Agritech website
+# Nusa Subur website
 
-Mobile-first, fast-loading marketing site for an agritech venture. Built as plain
-HTML with [Tailwind CSS v4](https://tailwindcss.com), compiled by the Tailwind CLI.
-No JavaScript framework, no web-font downloads: pages should load quickly on a
-farmer's phone over a weak 3G signal.
+Mobile-first, fast-loading marketing site for **Nusa Subur, Precision Agrotech**.
+Built as plain HTML with [Tailwind CSS v4](https://tailwindcss.com), compiled by
+the Tailwind CLI. No JavaScript framework, and only about 36 KB of self-hosted
+fonts: pages should load quickly on a farmer's phone over a weak 3G signal.
 
 ## Quick start
 
@@ -20,58 +20,68 @@ npm run preview   # serve the existing dist/ build
 
 ```
 src/
-  index.html          Home page (holding page for now)
-  styleguide.html     Live reference of design tokens and components (noindex)
-  styles/main.css     Tailwind entry: design tokens (@theme) and shared utilities
-  assets/icons/       Favicon and SVG icons
-  assets/img/         Photos (export as WebP/AVIF, max ~200 KB each)
-  robots.txt
+  index.html            Home page (branded hero, landing page in progress)
+  styleguide.html       Live reference of logos, tokens and components (noindex)
+  styles/main.css       Tailwind entry: fonts, design tokens (@theme), shared utilities
+  assets/brand/         Logos, emblem, leaf pattern, app icons, share image
+  assets/fonts/         Michroma + Jost (woff2, OFL licensed)
+  assets/img/           Photos (export as WebP/AVIF, max ~200 KB each)
+  favicon.ico/.svg, apple-touch-icon.png, manifest.webmanifest, robots.txt
 scripts/
-  build.mjs           Copies static files from src/ to dist/
-  dev.mjs             Dev mode: watch + rebuild + local server
-  serve.mjs           Zero-dependency static server for dist/
+  build.mjs             Copies static files from src/ to dist/
+  dev.mjs               Dev mode: watch + rebuild + local server
+  serve.mjs             Zero-dependency static server for dist/
 .github/workflows/
-  deploy.yml          Builds and publishes dist/ to GitHub Pages on push to main
+  deploy.yml            Builds and publishes dist/ to GitHub Pages on push to main
 ```
 
 ## Design system
 
-All tokens live in `src/styles/main.css` and become Tailwind classes
-(`bg-forest-900`, `text-harvest`, `text-h2`, and so on). Open
-`/styleguide.html` to see them rendered.
+Follows the Nusa Subur logo kit. All tokens live in `src/styles/main.css` and
+become Tailwind classes (`bg-navy-950`, `text-lime`, `text-h2`, and so on).
+Open `/styleguide.html` to see them rendered.
 
-**Palette.** Deep forest greens for brand and trust, soil and sand neutrals for
-warmth, an off-white `paper` background (less glare than pure white outdoors), and
-four high-contrast data accents (`harvest`, `signal`, `alert`, `sky`) reserved for
-metrics and charts.
+**Logo.** `assets/brand/logo-white-text.svg` on dark backgrounds,
+`logo-dark-text.svg` on light. SVGs from the kit were optimised with SVGO
+(42 KB to 7.5 KB, visually identical). Don't recolour, stretch or add effects.
+
+**Palette.** Navy base (`navy-950` #010C1E) with the logo's leaf gradient:
+`lime` #C8F950, `green` #8FF876, `mint` #36E9AF, `teal` #0DC4C8, `cyan` #00B7E3,
+plus `aqua` #8BE9F2 for the tagline. Use the gradient for primary buttons and
+highlights, not large text blocks. `cloud` light sections are for long reading,
+because dark screens are hard to read in direct sun.
 
 **Safe text pairs** (all WCAG AA, 4.5:1 or better):
 
 | Text | Background | Contrast |
 | --- | --- | --- |
-| `ink` | `paper` | 15.3:1 |
-| `forest-900` | `paper` | 10.9:1 |
-| `forest-700` | `paper` | 7.3:1 |
-| `soil-700` | `paper` | 6.9:1 |
-| `muted` | `paper` | 6.0:1 |
-| `muted` | `sand` | 5.2:1 |
-| `paper` | `forest-900` | 10.9:1 |
-| `harvest` | `forest-900` | 7.1:1 |
-| `signal` | `forest-900` | 6.5:1 |
+| white | `navy-950` | 19.6:1 |
+| `mist` | `navy-950` | 9.5:1 |
+| `mist` | `navy-800` | 8.2:1 |
+| `lime` / `mint` / `aqua` | `navy-950` | 12.5:1 or more |
+| `cyan` | `navy-950` | 8.3:1 |
+| `coral` | `navy-950` | 8.5:1 |
+| `navy-950` | leaf gradient (button) | 8.3:1 or more |
+| `navy-950` | `cloud` | 18.1:1 |
+| `slate` | `cloud` | 6.4:1 |
+| `teal-700` | `cloud` | 5.3:1 |
 | white | `whatsapp` | 5.4:1 |
 
-**Type.** System font stacks (no download), with a fluid scale: `text-display`,
-`text-h1`, `text-h2`, `text-h3`, and `text-metric` for big numbers.
+**Type.** Headings, labels and buttons use **Michroma** in uppercase with wide
+letter spacing, the closest open font to the logo lettering. Body text and
+metric numbers use **Jost**. Fluid scale: `text-display`, `text-h1`, `text-h2`,
+`text-h3`, `text-metric`.
 
-**Components.** `container-page`, `section`, `btn-primary`, `btn-secondary`,
-`btn-whatsapp`, `card`, `metric`, `skip-link`. Buttons are at least 48 px tall
-for easy tapping.
+**Components.** `container-page`, `section`, `section-light`, `bg-leaf-pattern`,
+`eyebrow`, `text-gradient`, `btn-primary`, `btn-secondary`, `btn-whatsapp`,
+`card`, `metric`, `skip-link`. Buttons are at least 48 px tall for easy tapping.
 
 ## Performance budget
 
 Keep each page within these limits, checked on a throttled "Slow 4G" profile:
 
-- CSS under 15 KB gzipped (currently about 4 KB)
+- CSS under 15 KB gzipped (currently about 5 KB)
+- Fonts: only the three woff2 files already in `assets/fonts/` (about 36 KB)
 - No render-blocking JavaScript; add JS only where a feature needs it
 - Hero image under 150 KB, other images under 200 KB, always with `width` and `height`
 - Largest Contentful Paint under 2.5 s on a mid-range Android phone
@@ -86,7 +96,7 @@ HTML are relative, so it works under that sub-path and on a custom domain.
 
 ## Open decisions
 
-- Brand name, logo and real copy (placeholders marked with `TODO`)
+- Exact brand font names (Michroma is a stand-in until confirmed)
 - Primary language(s), and whether to add a second-language version
 - WhatsApp business number for the inquiry button
 - Whether to move to Next.js later (for a blog, CMS, or dashboard login)

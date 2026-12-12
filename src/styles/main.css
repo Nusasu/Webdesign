@@ -1,59 +1,83 @@
 @import "tailwindcss";
 
 /*
- * Design tokens
- * -------------
- * Every colour pair listed under "Safe pairs" in README.md meets WCAG AA
- * (4.5:1+) for body text. Keep new pairs at AA or better: people read these
- * pages outdoors, on phones, in bright sun.
+ * Nusa Subur design tokens
+ * ------------------------
+ * Source: Nusa Subur logo kit (Dec 2026). Navy base, leaf gradient
+ * lime -> green -> mint -> teal -> cyan. Every text pair listed under
+ * "Safe pairs" in README.md meets WCAG AA (4.5:1+).
  */
+
+/* Self-hosted brand fonts (latin subset, about 36 KB total) */
+@font-face {
+  font-family: "Michroma";
+  src: url("../assets/fonts/michroma-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../assets/fonts/jost-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../assets/fonts/jost-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  /* Earth palette */
-  --color-forest-950: #14281C;
-  --color-forest-900: #1F3D2B; /* primary brand, headings, dark sections */
-  --color-forest-700: #2E5A3F; /* primary buttons, links */
-  --color-forest-500: #4A7C59;
-  --color-forest-100: #DCE8DF;
+  /* Brand base */
+  --color-navy-950: #010C1E; /* page background, logo navy */
+  --color-navy-900: #061630; /* raised sections */
+  --color-navy-800: #0B1D36; /* cards on dark */
+  --color-navy-700: #1C2F4A; /* borders on dark */
+  --color-mist: #A7B6CA;     /* secondary text on dark */
 
-  --color-soil-900: #3D2C1E;
-  --color-soil-700: #6B4F35; /* secondary text accent */
-  --color-soil-400: #A88B6A;
-  --color-sand: #ECE4D4;     /* alternate section background */
+  /* Leaf gradient stops (from the logo) */
+  --color-lime: #C8F950;
+  --color-green: #8FF876;
+  --color-mint: #36E9AF;
+  --color-teal: #0DC4C8;
+  --color-cyan: #00B7E3;
+  --color-aqua: #8BE9F2;     /* tagline colour */
 
-  --color-paper: #F7F5EF;    /* page background (off-white, less glare than #fff) */
-  --color-ink: #1A1F1B;      /* body text */
-  --color-muted: #56605A;    /* secondary text */
-  --color-line: #D6D1C4;     /* borders, dividers */
+  /* Light surfaces (for long-read sections and outdoor legibility) */
+  --color-cloud: #F3F6F9;
+  --color-slate: #4A5B70;    /* secondary text on light */
+  --color-teal-700: #00707F; /* links and accents on light */
+  --color-line-light: #D5DEE8;
 
-  /* Data-visualisation accents (high contrast on forest-900 and paper) */
-  --color-harvest: #F2C14E;  /* key metrics, highlights */
-  --color-signal: #7BD389;   /* positive change, "up" values on dark */
-  --color-alert: #C2410C;    /* warnings, "down" values on light */
-  --color-sky: #2B6CB0;      /* water / weather data */
+  /* Data-visualisation accents on dark: lime, mint, cyan, plus coral for "down" */
+  --color-coral: #FF8A65;
 
   /* Conversion */
   --color-whatsapp: #0B7A4B; /* darker than WhatsApp green so white text passes AA */
 
-  /* Typography: system stacks, no web-font download on slow networks */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  /* Typography */
+  --font-display: "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
 
-  /* Fluid type scale (mobile first, grows to desktop) */
-  --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-h1: clamp(1.875rem, 1.5rem + 1.9vw, 3rem);
-  --text-h1--line-height: 1.1;
-  --text-h2: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
-  --text-h2--line-height: 1.15;
-  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --text-h3--line-height: 1.25;
-  --text-metric: clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
+  /* Fluid type scale. Michroma is very wide, so sizes are smaller than usual. */
+  --text-display: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+  --text-display--line-height: 1.15;
+  --text-h1: clamp(1.5rem, 1.15rem + 1.6vw, 2.5rem);
+  --text-h1--line-height: 1.2;
+  --text-h2: clamp(1.25rem, 1.05rem + 0.9vw, 1.875rem);
+  --text-h2--line-height: 1.25;
+  --text-h3: clamp(1rem, 0.95rem + 0.35vw, 1.25rem);
+  --text-h3--line-height: 1.35;
+  --text-metric: clamp(2rem, 1.6rem + 2vw, 3.25rem);
   --text-metric--line-height: 1;
 
   --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(20 40 28 / 0.06), 0 4px 16px rgb(20 40 28 / 0.06);
+  --shadow-card: 0 1px 2px rgb(1 12 30 / 0.3), 0 8px 24px rgb(1 12 30 / 0.25);
 }
 
 @layer base {
@@ -65,56 +89,76 @@
     html { scroll-behavior: auto; }
   }
   body {
-    @apply bg-paper font-sans text-base leading-relaxed text-ink antialiased;
+    @apply bg-navy-950 font-sans text-base leading-relaxed text-white antialiased;
+    font-size: 1.0625rem;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-bold text-forest-900 text-balance;
+    @apply font-display font-normal uppercase text-white text-balance;
+    letter-spacing: 0.06em;
   }
   a {
-    @apply text-forest-700 underline-offset-4 hover:underline;
+    @apply text-aqua underline-offset-4 hover:underline;
   }
   :focus-visible {
-    @apply outline-3 outline-offset-2 outline-harvest;
+    @apply outline-3 outline-offset-2 outline-lime;
   }
   img, svg, video {
     @apply block max-w-full h-auto;
   }
 }
 
-/* Reusable building blocks for upcoming sections */
+/* Layout */
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
-
 @utility section {
   @apply py-14 sm:py-20;
 }
+/* Light section: use for long text, tables and anything read outdoors in sun */
+@utility section-light {
+  @apply bg-cloud text-navy-950;
+  & :where(h1, h2, h3, h4) { @apply text-navy-950; }
+  & :where(a) { @apply text-teal-700; }
+}
+/* Faint repeating leaf emblem, as in the brand mockups */
+@utility bg-leaf-pattern {
+  background-image: url("../assets/brand/pattern.svg");
+  background-size: 180px 180px;
+}
+
+/* Small uppercase label above headings, e.g. "PRECISION AGROTECH" */
+@utility eyebrow {
+  @apply font-display text-xs uppercase text-aqua sm:text-sm;
+  letter-spacing: 0.3em;
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-lime via-mint to-cyan bg-clip-text text-transparent;
+}
 
 @utility skip-link {
-  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-forest-900 focus:px-4 focus:py-2 focus:text-paper;
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-navy-950;
 }
 
-/* Buttons: min 48px tall so they are easy to tap with work gloves or in motion */
+/* Buttons: pill shape from the mockup, min 48px tall for easy tapping */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold no-underline transition-colors hover:no-underline;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 font-display text-xs uppercase no-underline transition hover:no-underline sm:text-sm;
+  letter-spacing: 0.18em;
 }
-
 @utility btn-primary {
-  @apply btn bg-forest-700 text-paper hover:bg-forest-900;
+  @apply btn bg-linear-to-r from-lime via-mint to-cyan text-navy-950 hover:brightness-110;
 }
-
 @utility btn-secondary {
-  @apply btn border-2 border-forest-700 bg-transparent text-forest-700 hover:bg-forest-100;
+  @apply btn border border-aqua bg-transparent text-aqua hover:bg-navy-800;
 }
-
 @utility btn-whatsapp {
-  @apply btn bg-whatsapp text-white hover:bg-forest-900;
+  @apply btn bg-whatsapp text-white hover:brightness-110;
 }
 
 @utility card {
-  @apply rounded-card border border-line bg-white p-6 shadow-card;
+  @apply rounded-card border border-navy-700 bg-navy-800 p-6 shadow-card;
 }
 
 @utility metric {
-  @apply font-display text-metric font-extrabold tabular-nums tracking-tight;
+  @apply font-sans text-metric font-medium tabular-nums tracking-tight; /* Jost: Michroma's % sign reads as "o/o" */
 }
