@@ -3,18 +3,31 @@
 /*
  * Nusa Subur design tokens
  * ------------------------
- * Source: Nusa Subur logo kit (Dec 2026). Navy base, leaf gradient
- * lime -> green -> mint -> teal -> cyan. Every text pair listed under
- * "Safe pairs" in README.md meets WCAG AA (4.5:1+).
+ * Source: NUSA SUBUR brand guide for web (Dec 2026). Every text pair listed
+ * under "Safe pairs" in README.md meets WCAG AA (4.5:1+).
  */
 
-/* Self-hosted brand fonts (latin subset, about 36 KB total) */
+/* Self-hosted brand fonts (latin subset, about 28 KB total) */
 @font-face {
   font-family: "Michroma";
   src: url("../assets/fonts/michroma-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+/*
+ * The Λ signature: brand guide says every A in Michroma becomes the open Λ.
+ * michroma-lambda.woff2 (800 bytes) holds one glyph, Michroma's V flipped,
+ * mapped to A, a and Λ. Declared after the full face so it wins for those
+ * characters. The HTML keeps a real "A", so search and screen readers are unaffected.
+ */
+@font-face {
+  font-family: "Michroma";
+  src: url("../assets/fonts/michroma-lambda.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0041, U+0061, U+039B;
 }
 @font-face {
   font-family: "Jost";
@@ -23,41 +36,29 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Jost";
-  src: url("../assets/fonts/jost-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
 
 @theme {
-  /* Brand base */
-  --color-navy-950: #010C1E; /* page background, logo navy */
+  /* Brand guide colours */
+  --color-navy-950: #010C1E; /* Midnight navy: page background */
+  --color-lime: #C8F950;     /* top of gradient */
+  --color-green: #36E9AF;    /* gradient middle */
+  --color-cyan: #00B7E3;     /* bottom of gradient */
+  --color-soft-cyan: #8BE9F2;/* tagline, small labels */
+  --color-mist: #C9D6E2;     /* body text on navy */
+
+  /* Supporting shades (derived from navy, for structure only) */
   --color-navy-900: #061630; /* raised sections */
-  --color-navy-800: #0B1D36; /* cards on dark */
-  --color-navy-700: #1C2F4A; /* borders on dark */
-  --color-mist: #A7B6CA;     /* secondary text on dark */
+  --color-navy-800: #0B1D36; /* cards */
+  --color-navy-700: #1C2F4A; /* borders */
 
-  /* Leaf gradient stops (from the logo) */
-  --color-lime: #C8F950;
-  --color-green: #8FF876;
-  --color-mint: #36E9AF;
-  --color-teal: #0DC4C8;
-  --color-cyan: #00B7E3;
-  --color-aqua: #8BE9F2;     /* tagline colour */
-
-  /* Light surfaces (for long-read sections and outdoor legibility) */
+  /* Light surfaces (long reading in bright sun) */
   --color-cloud: #F3F6F9;
   --color-slate: #4A5B70;    /* secondary text on light */
-  --color-teal-700: #00707F; /* links and accents on light */
+  --color-teal-700: #00707F; /* links on light */
   --color-line-light: #D5DEE8;
 
-  /* Data-visualisation accents on dark: lime, mint, cyan, plus coral for "down" */
+  /* Data accent for "down" values, alongside lime / green / cyan */
   --color-coral: #FF8A65;
-
-  /* Conversion */
-  --color-whatsapp: #0B7A4B; /* darker than WhatsApp green so white text passes AA */
 
   /* Typography */
   --font-display: "Michroma", ui-sans-serif, system-ui, sans-serif;
@@ -89,15 +90,18 @@
     html { scroll-behavior: auto; }
   }
   body {
-    @apply bg-navy-950 font-sans text-base leading-relaxed text-white antialiased;
-    font-size: 1.0625rem;
+    @apply bg-navy-950 font-sans font-normal leading-relaxed text-mist antialiased;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16-18px per brand guide */
   }
   h1, h2, h3, h4 {
     @apply font-display font-normal uppercase text-white text-balance;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
+  }
+  b, strong {
+    @apply font-normal text-white; /* only Jost 400 is loaded; emphasise with colour */
   }
   a {
-    @apply text-aqua underline-offset-4 hover:underline;
+    @apply text-soft-cyan underline-offset-4 hover:underline;
   }
   :focus-visible {
     @apply outline-3 outline-offset-2 outline-lime;
@@ -120,20 +124,51 @@
   & :where(h1, h2, h3, h4) { @apply text-navy-950; }
   & :where(a) { @apply text-teal-700; }
 }
-/* Faint repeating leaf emblem, as in the brand mockups */
-@utility bg-leaf-pattern {
-  background-image: url("../assets/brand/pattern.svg");
-  background-size: 180px 180px;
+/*
+ * Leaf pattern at 6% opacity (guide: 4-8%), never behind small text.
+ * Put it on a positioned section; it is masked away from the text column
+ * (bottom only on mobile, right side from lg up).
+ */
+@utility leaf-pattern {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../assets/brand/pattern.svg");
+    background-size: 180px 180px;
+    mask-image: linear-gradient(to bottom, transparent 62%, #000 85%);
+  }
+  @media (width >= 64rem) {
+    &::before {
+      top: 5rem; /* keep clear of the header's small text */
+      mask-image: linear-gradient(to right, transparent 50%, #000 75%);
+    }
+  }
 }
 
 /* Small uppercase label above headings, e.g. "PRECISION AGROTECH" */
 @utility eyebrow {
-  @apply font-display text-xs uppercase text-aqua sm:text-sm;
-  letter-spacing: 0.3em;
+  @apply font-display text-xs uppercase text-soft-cyan sm:text-sm;
+  letter-spacing: 0.35em;
 }
 
-@utility text-gradient {
-  @apply bg-linear-to-r from-lime via-mint to-cyan bg-clip-text text-transparent;
+/* The brand gradient. Guide: one element per screen at most (a button or a band). */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(180deg, var(--color-lime), var(--color-green), var(--color-cyan));
+}
+
+/*
+ * Λ signature colour for big headlines: wrap each A in <span class="lambda">.
+ * Stops sit inside the cap height so all three colours show on one letter.
+ */
+@utility lambda {
+  background-image: linear-gradient(180deg, var(--color-lime) 30%, var(--color-green) 55%, var(--color-cyan) 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility skip-link {
@@ -143,16 +178,14 @@
 /* Buttons: pill shape from the mockup, min 48px tall for easy tapping */
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 font-display text-xs uppercase no-underline transition hover:no-underline sm:text-sm;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.3em;
 }
+/* Gradient button: counts as the one gradient element on its screen */
 @utility btn-primary {
-  @apply btn bg-linear-to-r from-lime via-mint to-cyan text-navy-950 hover:brightness-110;
+  @apply btn bg-brand-gradient text-navy-950 hover:brightness-110;
 }
 @utility btn-secondary {
-  @apply btn border border-aqua bg-transparent text-aqua hover:bg-navy-800;
-}
-@utility btn-whatsapp {
-  @apply btn bg-whatsapp text-white hover:brightness-110;
+  @apply btn border border-soft-cyan bg-transparent text-soft-cyan hover:bg-navy-800;
 }
 
 @utility card {
@@ -160,5 +193,5 @@
 }
 
 @utility metric {
-  @apply font-sans text-metric font-medium tabular-nums tracking-tight; /* Jost: Michroma's % sign reads as "o/o" */
+  @apply font-sans text-metric font-normal tabular-nums tracking-tight; /* Jost: Michroma's % sign reads as "o/o" */
 }

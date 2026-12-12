@@ -1,0 +1,31 @@
+NUSA SUBUR brand guide (quick reference for the web designer)
+
+LOGO
+- Leaf emblem + NUSA SUBUR + tagline PRECISION AGROTECH.
+- Website header: leaf + name only, no tagline. Use the tagline in the hero and footer.
+- Keep clear space around the logo equal to the width of the S.
+- Do not recolour, stretch, rotate or add shadows to the leaf.
+
+COLOURS
+- Midnight navy  #010C1E  page background
+- Lime           #C8F950  top of gradient
+- Green          #36E9AF  gradient middle
+- Cyan           #00B7E3  bottom of gradient
+- Soft cyan      #8BE9F2  tagline, small labels
+- White          #FFFFFF  wordmark, headlines
+- Mist           #C9D6E2  body text on navy
+- Gradient (CSS): linear-gradient(180deg, #C8F950, #36E9AF, #00B7E3)
+  Use it on one element per screen at most (a button or a band).
+
+FONTS (free on Google Fonts)
+- Michroma: logo, headlines, navigation, buttons. Always uppercase.
+  Letter-spacing 0.1em for headlines, 0.3-0.4em for small labels.
+- Jost Regular 400: body text, 16-18px.
+
+Λ SIGNATURE
+- In Michroma headlines, write every A as Λ (open A, no crossbar).
+- In big headlines, colour only the Λ with the gradient.
+
+LEAF PATTERN
+- Repeat the leaf at 4-8% opacity over navy (files: mockups/leaf-pattern-tile-white.svg, -navy.svg).
+- Never place it behind small text.
