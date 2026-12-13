@@ -107,6 +107,6 @@ HTML are relative, so it works under that sub-path and on a custom domain.
 
 ## Open decisions
 
-- Final business email for "Get a demo" (currently a temporary address in `src/index.html`)
+- Email address for "Get a demo" (button is commented out in `src/index.html` until then)
 - Primary language(s), and whether to add a second-language version
 - Whether to move to Next.js later (for a blog, CMS, or dashboard login)
