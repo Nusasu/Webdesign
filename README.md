@@ -22,7 +22,7 @@ npm run preview   # serve the existing dist/ build
 docs/
   BRAND-GUIDE.txt       Brand rules (source of truth for design decisions)
 src/
-  index.html            Home page (branded hero, landing page in progress)
+  index.html            Home page (full landing page mockup)
   styleguide.html       Live reference of logos, tokens and components (noindex)
   styles/main.css       Tailwind entry: fonts, design tokens (@theme), shared utilities
   assets/brand/         Logos, emblem, leaf pattern, app icons, share image
@@ -108,5 +108,8 @@ HTML are relative, so it works under that sub-path and on a custom domain.
 ## Open decisions
 
 - Email address for "Get a demo" (button is commented out in `src/index.html` until then)
+- WhatsApp number for the three WhatsApp buttons (`TODO` in `src/index.html`)
+- Where the demo form sends its data (Formspree, Google Form, email)
+- Real field-trial figures for the numbers band and the app preview (current values are examples)
 - Primary language(s), and whether to add a second-language version
 - Whether to move to Next.js later (for a blog, CMS, or dashboard login)

@@ -27,57 +27,410 @@
   <link rel="preload" href="assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/main.css">
 </head>
-<body class="flex min-h-dvh flex-col">
+<body class="flex min-h-dvh flex-col pb-20 lg:pb-0">
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable icons (stroke icons, inherit currentColor) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-sensor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M8 22h8"/><rect x="8" y="3" width="8" height="8" rx="2"/><path d="M5 5.5a8 8 0 0 0 0 3M19 5.5a8 8 0 0 1 0 3"/></symbol>
+    <symbol id="i-drone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M9 9 6 6M15 9l3-3M9 15l-3 3M15 15l3 3"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4l1.2-1.1 1.8.9-.5 1.4c-3 .4-7-3.6-6.6-6.6l1.4-.5.9 1.8L9 10.5Z"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/><path d="M12 14c0-3.3-2.5-6-7-6 0 3.3 2.5 6 7 6Z"/><path d="M7 21h10"/></symbol>
+    <symbol id="i-estate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M3 15h18M3 10h18"/><path d="M8 5v15M16 5v15"/><path d="M3 5h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  </svg>
 
   <header class="absolute inset-x-0 top-0 z-10">
     <div class="container-page flex h-20 items-center justify-between gap-4">
       <a href="./" aria-label="Nusa Subur home">
         <img src="assets/brand/logo-white-text.svg" alt="Nusa Subur" width="192" height="30" class="h-6 w-auto sm:h-8">
       </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-8 font-display text-xs uppercase tracking-[0.3em]">
+          <li><a class="text-mist hover:text-white hover:no-underline" href="#solutions">Solutions</a></li>
+          <li><a class="text-mist hover:text-white hover:no-underline" href="#how">How it works</a></li>
+          <li><a class="text-mist hover:text-white hover:no-underline" href="#who">Who it's for</a></li>
+          <li><a class="text-mist hover:text-white hover:no-underline" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
       <a href="#contact" class="btn-secondary hidden min-h-10 px-5 py-2 sm:inline-flex">Get a demo</a>
     </div>
   </header>
 
   <main id="main" class="flex-1">
-    <section class="leaf-pattern overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
-      <div class="container-page grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <!-- 1. HERO -->
+    <section class="leaf-pattern overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20">
+      <div class="container-page grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <p class="eyebrow">Precision agrotech</p>
           <h1 class="mt-4 text-display">Growing sm<span class="lambda">a</span>rter with d<span class="lambda">a</span>t<span class="lambda">a</span></h1>
           <p class="mt-6 max-w-xl text-lg sm:text-xl">
-            Soil sensors, drone mapping and automated irrigation, in one platform built for growers.
+            Soil sensors, drone mapping and automated irrigation in one platform. Know what every block of your farm needs, and act before the crop shows stress.
           </p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a class="btn-primary" href="#contact">Get a demo</a>
+            <!-- TODO: add the WhatsApp number, e.g. https://wa.me/60123456789?text=... -->
+            <a class="btn-secondary" href="https://wa.me/?text=Hi%20Nusa%20Subur%2C%20I%27d%20like%20to%20know%20more%20about%20your%20farm%20sensors.">
+              <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp us
+            </a>
           </div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist">
+            <li class="flex items-center gap-2"><svg class="size-4 text-green" aria-hidden="true"><use href="#i-check"/></svg>Set up in one day</li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-green" aria-hidden="true"><use href="#i-check"/></svg>Alerts on WhatsApp</li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-green" aria-hidden="true"><use href="#i-check"/></svg>Works on weak signal</li>
+          </ul>
         </div>
-        <img src="assets/brand/emblem.svg" alt="" width="470" height="570"
-             class="mx-auto w-32 sm:w-48 lg:w-full lg:max-w-sm" fetchpriority="high">
+
+        <!-- Emblem with a live field reading card. On phones only the card shows. -->
+        <div class="relative mx-auto w-full max-w-sm">
+          <img src="assets/brand/emblem.svg" alt="" width="470" height="570" class="ml-auto hidden w-full max-w-[15rem] lg:block" fetchpriority="high">
+          <figure class="card relative border-navy-700/80 bg-navy-900/90 backdrop-blur lg:absolute lg:-bottom-10 lg:-left-6 lg:w-64"
+                  aria-label="Example field reading: Block C soil moisture 21 percent, below the 25 to 35 percent target. Irrigation scheduled for 5:30.">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-white">Block C · Chilli</span>
+              <span class="flex items-center gap-1.5 text-xs text-green"><span class="size-2 rounded-full bg-green"></span>Live</span>
+            </div>
+            <p class="mt-3 text-xs uppercase tracking-widest text-mist">Soil moisture</p>
+            <p class="flex items-baseline gap-2"><span class="metric text-white">21%</span><span class="text-sm text-coral">▼ below target</span></p>
+            <svg viewBox="0 0 240 56" class="mt-3 w-full" aria-hidden="true">
+              <rect x="0" y="10" width="240" height="18" fill="#36E9AF" opacity=".12"/>
+              <polyline fill="none" stroke="#36E9AF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+                points="0,14 24,16 48,20 72,18 96,24 120,27 144,25 168,31 192,35 216,40 240,44"/>
+              <circle cx="240" cy="44" r="4" fill="#FF8A65" stroke="#061630" stroke-width="2"/>
+            </svg>
+            <p class="mt-1 flex justify-between text-xs text-mist"><span>Target 25–35%</span><span>Last 24 h</span></p>
+            <p class="mt-4 flex items-center gap-2 border-t border-navy-700 pt-3 text-sm text-soft-cyan">
+              <svg class="size-4" aria-hidden="true"><use href="#i-drop"/></svg>Irrigation scheduled 05:30 · 18 min
+            </p>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="section border-t border-navy-700 bg-navy-900">
+    <!-- 2. PROOF NUMBERS. TODO: replace with real field-trial figures and cite the source. -->
+    <section aria-labelledby="results" class="border-y border-navy-700 bg-navy-900 py-10 sm:py-12">
       <div class="container-page">
-        <p class="eyebrow">Get a demo</p>
-        <h2 class="mt-3 text-h2">See it on your farm</h2>
-        <p class="mt-4 max-w-xl">
-          Demo bookings open soon. We'll set up a walkthrough using your own crop and field conditions.
-        </p>
-        <!-- TODO: add the demo email button once the address is confirmed:
-             <a class="btn-secondary mt-6" href="mailto:ADDRESS?subject=Demo%20request">Email us</a> -->
+        <h2 id="results" class="eyebrow">What a season with Nusa Subur looks like</h2>
+        <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          <div class="flex flex-col-reverse"><dt class="mt-2 text-sm">less water used per hectare</dt><dd class="metric text-lime">30%</dd></div>
+          <div class="flex flex-col-reverse"><dt class="mt-2 text-sm">yield on monitored blocks</dt><dd class="metric text-green">+18%</dd></div>
+          <div class="flex flex-col-reverse"><dt class="mt-2 text-sm">to install on a typical farm</dt><dd class="metric text-cyan">1 day</dd></div>
+          <div class="flex flex-col-reverse"><dt class="mt-2 text-sm">between every soil reading</dt><dd class="metric text-white">15 min</dd></div>
+        </dl>
+        <p class="mt-6 text-xs text-mist/80">Example figures for the mockup. Replace with field-trial results before launch.</p>
+      </div>
+    </section>
+
+    <!-- 3. SOLUTIONS -->
+    <section id="solutions" aria-labelledby="solutions-title" class="section">
+      <div class="container-page">
+        <p class="eyebrow">One platform</p>
+        <h2 id="solutions-title" class="mt-3 max-w-3xl text-h1">Three tools, one view of your field</h2>
+        <p class="mt-4 max-w-2xl">Use them together or start with one. Every reading, map and valve shows up in the same app, so you always know what the crop needs and what has been done.</p>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <article class="card flex flex-col">
+            <span class="grid size-12 place-items-center rounded-xl border border-navy-700 bg-navy-950 text-lime"><svg class="size-6" aria-hidden="true"><use href="#i-sensor"/></svg></span>
+            <h3 class="mt-5 text-h3">Soil sensors</h3>
+            <p class="mt-3">Moisture, temperature and nutrient levels at root depth, measured every 15 minutes.</p>
+            <ul class="mt-5 space-y-2.5 text-sm">
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Solar powered, no wiring</li>
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Long-range radio, no mobile signal needed in the field</li>
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Stores readings and syncs when back in range</li>
+            </ul>
+          </article>
+          <article class="card flex flex-col">
+            <span class="grid size-12 place-items-center rounded-xl border border-navy-700 bg-navy-950 text-green"><svg class="size-6" aria-hidden="true"><use href="#i-drone"/></svg></span>
+            <h3 class="mt-5 text-h3">Drone mapping</h3>
+            <p class="mt-3">See crop stress across every hectare, weeks before it shows from the ground.</p>
+            <ul class="mt-5 space-y-2.5 text-sm">
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Crop health map after every flight</li>
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Finds drainage problems, pests and gaps by block</li>
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Map on your phone within 24 hours</li>
+            </ul>
+          </article>
+          <article class="card flex flex-col">
+            <span class="grid size-12 place-items-center rounded-xl border border-navy-700 bg-navy-950 text-cyan"><svg class="size-6" aria-hidden="true"><use href="#i-drop"/></svg></span>
+            <h3 class="mt-5 text-h3">Automated irrigation</h3>
+            <p class="mt-3">Valves open when the soil needs water, and close when it doesn't.</p>
+            <ul class="mt-5 space-y-2.5 text-sm">
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Runs on live sensor data or your own schedule</li>
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Manual override from your phone</li>
+              <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true"><use href="#i-check"/></svg>Fits existing drip and sprinkler lines</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section id="how" aria-labelledby="how-title" class="section border-t border-navy-700 bg-navy-900">
+      <div class="container-page">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title" class="mt-3 max-w-3xl text-h1">From field walk to first alert in a week</h2>
+        <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="grid grid-cols-[3.5rem_1fr] border-t border-navy-700 pt-5 sm:block">
+            <span class="row-span-2 font-display text-2xl text-lime">01</span>
+            <h3 class="text-h3 sm:mt-3">Field visit</h3>
+            <p class="mt-2">We walk your farm with you, map it by drone and agree where the sensors go.</p>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] border-t border-navy-700 pt-5 sm:block">
+            <span class="row-span-2 font-display text-2xl text-green">02</span>
+            <h3 class="text-h3 sm:mt-3">Install</h3>
+            <p class="mt-2">Our team fits sensors, the farm gateway and valve controllers. Most farms take one day.</p>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] border-t border-navy-700 pt-5 sm:block">
+            <span class="row-span-2 font-display text-2xl text-cyan">03</span>
+            <h3 class="text-h3 sm:mt-3">Monitor</h3>
+            <p class="mt-2">Readings and crop maps land in the app. Alerts reach you on WhatsApp, in plain words.</p>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] border-t border-navy-700 pt-5 sm:block">
+            <span class="row-span-2 font-display text-2xl text-soft-cyan">04</span>
+            <h3 class="text-h3 sm:mt-3">Automate</h3>
+            <p class="mt-2">Set your targets once. Irrigation runs itself, and you see every litre used.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. DASHBOARD PREVIEW -->
+    <section aria-labelledby="dash-title" class="section overflow-hidden">
+      <div class="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <p class="eyebrow">The app</p>
+          <h2 id="dash-title" class="mt-3 text-h2">Your whole farm on one screen</h2>
+          <p class="mt-4">Open the app between tasks and see, in seconds, which blocks need attention today.</p>
+          <ul class="mt-6 space-y-4">
+            <li class="flex gap-3"><svg class="mt-1 size-5 shrink-0 text-lime" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Block health map</strong> from the latest drone flight, coloured by crop vigour.</span></li>
+            <li class="flex gap-3"><svg class="mt-1 size-5 shrink-0 text-lime" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Soil moisture trend</strong> against your target band, block by block.</span></li>
+            <li class="flex gap-3"><svg class="mt-1 size-5 shrink-0 text-lime" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Water used</strong> this season compared with the last one.</span></li>
+          </ul>
+        </div>
+
+        <!-- Illustrative app screen (static, sample data) -->
+        <figure class="rounded-card border border-navy-700 bg-navy-900 p-4 shadow-card sm:p-6"
+                aria-label="Sample app screen: block health map of 24 blocks and a seven-day soil moisture chart for Block C.">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy-700 pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-mist">Kebun Utara · 12.4 ha</p>
+              <p class="text-white">3 blocks need attention</p>
+            </div>
+            <span class="rounded-full border border-navy-700 px-3 py-1 text-xs text-mist">Updated 6 min ago</span>
+          </div>
+
+          <div class="mt-5 grid gap-6 sm:grid-cols-[1fr_1.3fr]">
+            <!-- Block health map: one hue (green), lighter = weaker; coral marks blocks under stress -->
+            <div>
+              <p class="text-sm text-white">Crop health by block</p>
+              <div class="mt-3 grid max-w-72 grid-cols-6 gap-0.5 overflow-hidden rounded-lg" aria-hidden="true">
+                <span class="aspect-square bg-green"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-green/70"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-green/70"></span><span class="aspect-square bg-green"></span>
+                <span class="aspect-square bg-green/70"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-coral"></span><span class="aspect-square bg-green/40"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-green"></span>
+                <span class="aspect-square bg-green"></span><span class="aspect-square bg-green/40"></span><span class="aspect-square bg-coral"></span><span class="aspect-square bg-green/70"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-green/70"></span>
+                <span class="aspect-square bg-green"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-green/70"></span><span class="aspect-square bg-green"></span><span class="aspect-square bg-coral"></span><span class="aspect-square bg-green"></span>
+              </div>
+              <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist">
+                <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-green"></span>Healthy</li>
+                <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-green/40"></span>Weaker</li>
+                <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-coral"></span>Stressed</li>
+              </ul>
+            </div>
+
+            <!-- Soil moisture, 7 days, single series with target band -->
+            <div>
+              <p class="text-sm text-white">Block C soil moisture, 7 days</p>
+              <svg viewBox="0 0 320 160" class="mt-3 w-full" aria-hidden="true" font-family="Jost, sans-serif" font-size="11">
+                <g stroke="#1C2F4A" stroke-width="1">
+                  <line x1="30" y1="20" x2="320" y2="20"/><line x1="30" y1="60" x2="320" y2="60"/><line x1="30" y1="100" x2="320" y2="100"/><line x1="30" y1="140" x2="320" y2="140"/>
+                </g>
+                <g fill="#C9D6E2"><text x="0" y="24">40%</text><text x="0" y="64">30%</text><text x="0" y="104">20%</text><text x="0" y="144">10%</text></g>
+                <rect x="30" y="40" width="290" height="40" fill="#36E9AF" opacity=".12"/>
+                <text x="316" y="54" fill="#36E9AF" text-anchor="end">Target</text>
+                <!-- irrigation events -->
+                <g stroke="#00B7E3" stroke-width="2" stroke-dasharray="3 3"><line x1="112" y1="20" x2="112" y2="140"/><line x1="236" y1="20" x2="236" y2="140"/></g>
+                <polyline fill="none" stroke="#C8F950" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+                  points="30,58 51,64 72,72 92,80 112,88 116,50 137,56 158,63 179,70 200,79 220,90 236,96 240,52 261,58 282,66 303,78 320,96"/>
+                <circle cx="320" cy="96" r="4" fill="#FF8A65" stroke="#061630" stroke-width="2"/>
+                <g fill="#C9D6E2" text-anchor="middle"><text x="51" y="158">Mon</text><text x="112" y="158">Wed</text><text x="179" y="158">Fri</text><text x="236" y="158">Sun</text></g>
+              </svg>
+              <p class="mt-2 flex items-center gap-2 text-xs text-mist"><span class="inline-block h-3 border-l-2 border-dashed border-cyan"></span>Irrigation ran</p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-3 gap-3 border-t border-navy-700 pt-4 text-center">
+            <div><p class="text-xs text-mist">Water this season</p><p class="text-lg text-white">412 m³</p></div>
+            <div><p class="text-xs text-mist">vs last season</p><p class="text-lg text-lime">−27%</p></div>
+            <div><p class="text-xs text-mist">Next irrigation</p><p class="text-lg text-white">05:30</p></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. WHO IT'S FOR (light section: long reading, works in bright sun) -->
+    <section id="who" aria-labelledby="who-title" class="section section-light">
+      <div class="container-page">
+        <p class="eyebrow text-teal-700">Who it's for</p>
+        <h2 id="who-title" class="mt-3 max-w-3xl text-h1">Built for the people who run the land</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <article class="rounded-card border border-line-light bg-white p-6">
+            <svg class="size-8 text-teal-700" aria-hidden="true"><use href="#i-sprout"/></svg>
+            <h3 class="mt-4 text-h3">Growers and cooperatives</h3>
+            <p class="mt-3 text-slate">Cut water and fertiliser waste without hiring an agronomist. Neighbouring farms in a cooperative can share one gateway and split the cost.</p>
+            <a class="mt-4 inline-block" href="#contact">Plan a field visit →</a>
+          </article>
+          <article class="rounded-card border border-line-light bg-white p-6">
+            <svg class="size-8 text-teal-700" aria-hidden="true"><use href="#i-estate"/></svg>
+            <h3 class="mt-4 text-h3">Estates and plantations</h3>
+            <p class="mt-3 text-slate">Block-by-block visibility across hundreds of hectares, with weekly reports your field managers can act on the same day.</p>
+            <a class="mt-4 inline-block" href="#contact">Talk to our team →</a>
+          </article>
+          <article class="rounded-card border border-line-light bg-white p-6">
+            <svg class="size-8 text-teal-700" aria-hidden="true"><use href="#i-chart"/></svg>
+            <h3 class="mt-4 text-h3">Agribusiness and investors</h3>
+            <p class="mt-3 text-slate">Verified field data for supply planning, crop financing and sustainability reporting, from the farms you work with.</p>
+            <a class="mt-4 inline-block" href="#contact">Discuss a partnership →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" aria-labelledby="faq-title" class="section">
+      <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title" class="mt-3 text-h2">Questions growers ask</h2>
+          <p class="mt-4">Something else on your mind? Ask us on WhatsApp and a real person will answer.</p>
+        </div>
+        <div class="divide-y divide-navy-700 border-y border-navy-700">
+          <details class="faq group py-5" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-lg text-white">My farm has poor mobile signal. Will it work?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="mt-3">Yes. Sensors talk to a gateway on your farm by long-range radio, not mobile data. The gateway keeps every reading and sends it as soon as any signal is available, even 2G.</p>
+          </details>
+          <details class="faq group py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-lg text-white">Which crops does it work for?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="mt-3">Any crop you irrigate, in open field or under cover. Tell us yours and we'll show you a setup that fits your blocks and water source.</p>
+          </details>
+          <details class="faq group py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-lg text-white">Do I have to buy everything at once?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="mt-3">No. Most growers start with sensors on one or two blocks, then add drone mapping and automated valves once they see the results.</p>
+          </details>
+          <details class="faq group py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-lg text-white">How much does it cost?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="mt-3">It depends on farm size and the tools you choose. After the field visit we give you a fixed quote, with no surprises later.</p>
+          </details>
+          <details class="faq group py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-lg text-white">Who installs and looks after the equipment?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p class="mt-3">Our field team installs everything and checks it each season. If a sensor stops reporting, the app tells us and we come to fix it.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT / DEMO -->
+    <section id="contact" aria-labelledby="contact-title" class="section border-t border-navy-700 bg-navy-900">
+      <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <p class="eyebrow">Get a demo</p>
+          <h2 id="contact-title" class="mt-3 text-h1">See it on your f<span class="lambda">a</span>rm</h2>
+          <p class="mt-4 max-w-md">Tell us your crop and farm size. We'll set up a walkthrough using your own field conditions, and visit if you're nearby.</p>
+          <div class="mt-8 card max-w-md bg-navy-950">
+            <p class="text-white">Prefer to chat?</p>
+            <p class="mt-1 text-sm">Send us a message on WhatsApp. We usually reply within one working day.</p>
+            <!-- TODO: add the WhatsApp number -->
+            <a class="btn-secondary mt-4 w-full sm:w-auto" href="https://wa.me/?text=Hi%20Nusa%20Subur%2C%20I%27d%20like%20a%20demo.">
+              <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp us
+            </a>
+          </div>
+        </div>
+
+        <!-- TODO: connect the form to a backend (e.g. Formspree, Google Form or email) -->
+        <form class="card bg-navy-950 p-6 sm:p-8" action="#" method="post">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="field sm:col-span-2">
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>WhatsApp or phone</span>
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label class="field">
+              <span>Farm location</span>
+              <input name="location" type="text" placeholder="Town or district" autocomplete="address-level2">
+            </label>
+            <label class="field">
+              <span>Main crop</span>
+              <input name="crop" type="text" placeholder="e.g. chilli, durian, paddy">
+            </label>
+            <label class="field">
+              <span>Farm size</span>
+              <select name="size">
+                <option>Under 2 ha</option>
+                <option>2–10 ha</option>
+                <option>10–100 ha</option>
+                <option>Over 100 ha</option>
+              </select>
+            </label>
+            <fieldset class="sm:col-span-2">
+              <legend class="text-sm text-mist">Interested in</legend>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <label class="chip"><input type="checkbox" name="interest" value="sensors" class="sr-only">Soil sensors</label>
+                <label class="chip"><input type="checkbox" name="interest" value="drone" class="sr-only">Drone mapping</label>
+                <label class="chip"><input type="checkbox" name="interest" value="irrigation" class="sr-only">Automated irrigation</label>
+              </div>
+            </fieldset>
+          </div>
+          <button type="submit" class="btn-primary mt-7 w-full">Request a demo</button>
+          <p class="mt-3 text-center text-xs text-mist">We only use your details to arrange the demo.</p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-navy-700 py-8 text-sm">
-    <div class="container-page flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+  <footer class="border-t border-navy-700 py-10 text-sm">
+    <div class="container-page flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
       <div>
         <img src="assets/brand/logo-white-text.svg" alt="Nusa Subur" width="154" height="24" class="h-5 w-auto">
         <p class="eyebrow mt-3 text-xs">Precision agrotech</p>
       </div>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a class="text-mist" href="#solutions">Solutions</a></li>
+          <li><a class="text-mist" href="#how">How it works</a></li>
+          <li><a class="text-mist" href="#who">Who it's for</a></li>
+          <li><a class="text-mist" href="#faq">FAQ</a></li>
+          <li><a class="text-mist" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
       <p>© 2026 Nusa Subur</p>
     </div>
   </footer>
+
+  <!-- Phones: actions always within thumb reach -->
+  <div id="action-bar" class="fixed inset-x-0 bottom-0 z-20 border-t border-navy-700 bg-navy-950/95 px-4 py-3 backdrop-blur transition-transform duration-300 data-[hidden]:translate-y-full lg:hidden">
+    <div class="mx-auto flex max-w-md gap-3">
+      <!-- TODO: add the WhatsApp number -->
+      <a class="btn flex-1 bg-green px-3 tracking-[0.2em] text-navy-950 hover:brightness-110" href="https://wa.me/?text=Hi%20Nusa%20Subur%2C%20I%27d%20like%20to%20know%20more.">
+        <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp
+      </a>
+      <a class="btn-secondary flex-1 px-3 tracking-[0.2em]" href="#contact">Demo</a>
+    </div>
+  </div>
+  <script>
+    // Hide the phone action bar while the hero (with its own buttons) or the demo form is on screen.
+    (() => {
+      const bar = document.getElementById('action-bar');
+      const watched = [document.querySelector('main > section'), document.getElementById('contact')];
+      if (!bar || !('IntersectionObserver' in window)) return;
+      const onScreen = new Set();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+        bar.toggleAttribute('data-hidden', onScreen.size > 0);
+      }, { threshold: 0.15 });
+      watched.forEach((el) => el && io.observe(el));
+    })();
+  </script>
 </body>
 </html>
