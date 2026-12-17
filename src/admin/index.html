@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Content manager · Nusa Subur</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <!-- Content is edited in src/admin/config.yml collections and saved to this GitHub repo. -->
+  <link href="config.yml" type="text/yaml" rel="cms-config-url">
+  <style>
+    /* Decap's editor is built for desktop (800 px minimum). Let it fit a phone screen. */
+    @media (max-width: 799px) {
+      [class*="-EditorContainer"], [class*="-ToolbarContainer"] { min-width: 0 !important; }
+      [class*="-ToolbarSectionBackLink"] { flex: 1 1 auto; min-width: 0; padding: 0 8px !important; overflow: hidden; }
+      [class*="-BackCollection"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      [class*="-ToolbarSectionMain"] { flex: 0 0 auto !important; width: auto !important; padding: 0 8px !important; }
+      [class*="-ToolbarSectionMeta"] { padding: 0 8px !important; }
+      [class*="-ToolbarSectionMeta"] [class*="-AppHeaderSiteLink"] { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Pinned version: bump deliberately after checking the Decap CMS changelog. -->
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+</body>
+</html>

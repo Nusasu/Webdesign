@@ -195,3 +195,37 @@
 @utility metric {
   @apply font-sans text-metric font-normal tabular-nums tracking-tight; /* Jost: Michroma's % sign reads as "o/o" */
 }
+
+/* Form field: label text above a 48px-tall input */
+@utility field {
+  @apply flex flex-col gap-2 text-sm text-mist;
+  & :where(input, select) {
+    @apply min-h-12 rounded-xl border border-navy-700 bg-navy-900 px-4 text-base text-white placeholder:text-mist/60;
+  }
+  & :where(input, select):focus {
+    @apply border-soft-cyan outline-none ring-2 ring-soft-cyan/30;
+  }
+}
+
+/* Toggle chip: wraps a visually hidden checkbox */
+@utility chip {
+  @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-navy-700 px-4 text-sm text-mist transition select-none;
+  &:hover { @apply border-soft-cyan; }
+  &:has(:checked) { @apply border-green bg-green/10 text-white; }
+  &:has(:focus-visible) { @apply outline-3 outline-offset-2 outline-lime; }
+}
+
+/* FAQ disclosure: hide the default marker, draw a plus that turns into a minus */
+@utility faq {
+  & summary { list-style: none; }
+  & summary::-webkit-details-marker { display: none; }
+}
+@utility faq-icon {
+  @apply relative size-5 shrink-0;
+  &::before, &::after {
+    content: "";
+    @apply absolute top-1/2 left-0 h-0.5 w-5 -translate-y-1/2 rounded-full bg-soft-cyan transition-transform;
+  }
+  &::after { transform: translateY(-50%) rotate(90deg); }
+  details[open] &::after { transform: translateY(-50%) rotate(0deg); }
+}
