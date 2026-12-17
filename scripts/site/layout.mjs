@@ -1,0 +1,179 @@
+// Page shell shared by every page: <head>, header with language switch,
+// footer and the phone action bar.
+import { esc, rootFrom, route, site, strings } from './util.mjs';
+
+// Reusable icons (stroke icons, inherit currentColor)
+export const ICONS = `<svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-sensor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M8 22h8"/><rect x="8" y="3" width="8" height="8" rx="2"/><path d="M5 5.5a8 8 0 0 0 0 3M19 5.5a8 8 0 0 1 0 3"/></symbol>
+    <symbol id="i-drone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M9 9 6 6M15 9l3-3M9 15l-3 3M15 15l3 3"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4l1.2-1.1 1.8.9-.5 1.4c-3 .4-7-3.6-6.6-6.6l1.4-.5.9 1.8L9 10.5Z"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/><path d="M12 14c0-3.3-2.5-6-7-6 0 3.3 2.5 6 7 6Z"/><path d="M7 21h10"/></symbol>
+    <symbol id="i-estate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M3 15h18M3 10h18"/><path d="M8 5v15M16 5v15"/><path d="M3 5h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>`;
+
+// TODO: add the WhatsApp number once it can be published, e.g. https://wa.me/60123456789?text=...
+export const whatsapp = (message) => `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+/**
+ * @param {object} page
+ * @param {string} page.lang
+ * @param {string} page.path       output path from the site root, e.g. "en/news/"
+ * @param {Record<string,string>} page.alternates  same page in each language (paths from root)
+ * @param {string} page.title
+ * @param {string} page.description
+ * @param {string} page.body       HTML inside <main>
+ * @param {boolean} [page.hasTestimonials]
+ * @param {string} [page.ogType]
+ * @param {boolean} [page.overlayHeader]  header floats over the first section (home page)
+ */
+export function layout(page) {
+  const { lang, path, alternates, title, description, body, hasTestimonials = false, ogType = 'website', overlayHeader = false } = page;
+  const t = strings[lang];
+  const root = rootFrom(path);
+  const home = root + route(lang, 'home');
+  const isHome = path === route(lang, 'home');
+  const anchor = (id) => (isHome ? `#${id}` : `${home}#${id}`);
+  const abs = (p) => site.siteUrl + p;
+
+  const navItems = [
+    [anchor('solutions'), t.nav.solutions, false],
+    [anchor('how'), t.nav.how, false],
+    ...(hasTestimonials ? [[anchor('testimonials'), t.nav.testimonials, false]] : []),
+    [root + route(lang, 'news'), t.nav.news, path.startsWith(route(lang, 'news'))],
+    [root + route(lang, 'notes'), t.nav.notes, path.startsWith(route(lang, 'notes'))],
+    [anchor('faq'), t.nav.faq, false],
+  ];
+  const navLink = ([href, label, current], cls) =>
+    `<li><a class="${cls}" href="${href}"${current ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
+
+  const langSwitch = `<nav aria-label="${esc(t.a11y.language)}" class="flex rounded-full border border-navy-700 bg-navy-950/70 p-0.5 font-display text-[0.7rem] tracking-[0.2em]">
+          ${site.languages
+            .map((l) => {
+              const s = strings[l];
+              const active = l === lang;
+              return `<a href="${root + alternates[l]}" hreflang="${l}" lang="${l}" ${active ? 'aria-current="true"' : ''} title="${esc(s.langName)}"
+             class="grid min-h-9 min-w-11 place-items-center rounded-full px-2.5 no-underline hover:no-underline ${active ? 'bg-soft-cyan text-navy-950' : 'text-mist hover:text-white'}">${s.langShort}<span class="sr-only"> ${esc(s.langName)}</span></a>`;
+            })
+            .join('\n          ')}
+        </nav>`;
+
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="theme-color" content="#010C1E">
+  <link rel="canonical" href="${abs(path)}">
+  ${site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(alternates[l])}">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${abs(alternates[site.defaultLang])}">
+
+  <link rel="icon" href="${root}favicon.ico" sizes="32x32">
+  <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
+  <link rel="manifest" href="${root}manifest.webmanifest">
+
+  <!-- Link previews (WhatsApp, Facebook, LinkedIn). -->
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:site_name" content="Nusa Subur">
+  <meta property="og:locale" content="${t.locale.replace('-', '_')}">
+  <meta property="og:url" content="${abs(path)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${abs('assets/brand/share-image.png')}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="${root}assets/fonts/michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/michroma-lambda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${root}styles/main.css">
+</head>
+<body class="flex min-h-dvh flex-col pb-20 lg:pb-0">
+  <a class="skip-link" href="#main">${esc(t.a11y.skip)}</a>
+
+  ${ICONS}
+
+  <header class="${overlayHeader ? 'absolute inset-x-0 top-0' : 'relative border-b border-navy-700'} z-10">
+    <div class="container-page flex h-20 items-center justify-between gap-3">
+      <a href="${home}" aria-label="${esc(t.a11y.home)}" class="shrink-0">
+        <img src="${root}assets/brand/logo-white-text.svg" alt="Nusa Subur" width="192" height="30" class="h-5 w-auto sm:h-8">
+      </a>
+      <nav aria-label="${esc(t.a11y.mainNav)}" class="hidden lg:block">
+        <ul class="flex items-center gap-6 font-display text-[0.7rem] uppercase tracking-[0.25em] xl:gap-8">
+          ${navItems.map((i) => navLink(i, 'text-mist hover:text-white hover:no-underline aria-[current=page]:text-lime')).join('\n          ')}
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        ${langSwitch}
+        <a href="${anchor('contact')}" class="btn-secondary hidden min-h-10 px-5 py-2 xl:inline-flex">${esc(t.nav.demo)}</a>
+        <!-- Phone and tablet menu: works without JavaScript -->
+        <details class="menu relative lg:hidden">
+          <summary class="grid size-11 cursor-pointer place-items-center rounded-full border border-navy-700 text-mist" aria-label="${esc(t.a11y.menu)}">
+            <svg class="size-5" aria-hidden="true"><use href="#i-menu"/></svg>
+          </summary>
+          <ul class="absolute right-0 mt-2 w-60 rounded-card border border-navy-700 bg-navy-900 p-2 shadow-card">
+            ${navItems.map((i) => navLink(i, 'block rounded-lg px-4 py-3 text-mist hover:bg-navy-800 hover:text-white hover:no-underline aria-[current=page]:text-lime')).join('\n            ')}
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1">
+${body}
+  </main>
+
+  <footer class="border-t border-navy-700 py-10 text-sm">
+    <div class="container-page flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+      <div>
+        <img src="${root}assets/brand/logo-white-text.svg" alt="Nusa Subur" width="154" height="24" class="h-5 w-auto">
+        <p class="eyebrow mt-3 text-xs">${esc(t.footer.tagline)}</p>
+      </div>
+      <nav aria-label="${esc(t.a11y.footerNav)}">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          ${navItems.map((i) => navLink(i, 'text-mist')).join('\n          ')}
+          <li><a class="text-mist" href="${anchor('contact')}">${esc(t.nav.contact)}</a></li>
+        </ul>
+      </nav>
+      <p>© ${new Date().getFullYear()} Nusa Subur</p>
+    </div>
+  </footer>
+
+  <!-- Phones: actions always within thumb reach -->
+  <div id="action-bar" class="fixed inset-x-0 bottom-0 z-20 border-t border-navy-700 bg-navy-950/95 px-4 py-3 backdrop-blur transition-transform duration-300 data-[hidden]:translate-y-full lg:hidden">
+    <div class="mx-auto flex max-w-md gap-3">
+      <a class="btn flex-1 bg-green px-3 tracking-[0.2em] text-navy-950 hover:brightness-110" href="${whatsapp(t.actionBar.whatsappText)}">
+        <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-chat"/></svg>${esc(t.actionBar.whatsapp)}
+      </a>
+      <a class="btn-secondary flex-1 px-3 tracking-[0.2em]" href="${anchor('contact')}">${esc(t.actionBar.demo)}</a>
+    </div>
+  </div>
+  <script>
+    // Hide the phone action bar while the home hero (with its own buttons) or the demo form is on screen,
+    // and close the menu after a link in it is tapped.
+    (() => {
+      document.querySelectorAll('details.menu a').forEach((a) => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+      const bar = document.getElementById('action-bar');
+      const watched = [document.getElementById('hero'), document.getElementById('contact')].filter(Boolean);
+      if (!bar || !watched.length || !('IntersectionObserver' in window)) return;
+      const onScreen = new Set();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+        bar.toggleAttribute('data-hidden', onScreen.size > 0);
+      }, { threshold: 0.15 });
+      watched.forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
+`;
+}

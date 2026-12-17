@@ -1,0 +1,34 @@
+{
+  "_help": "Sources for the automatic World agri news page. Fetched each time the site builds (on every push and every 6 hours). A feed that fails is skipped; the rest still show. lang is the language the feed is written in. keep_if (optional) keeps only items whose headline or summary contains one of the words.",
+  "max_items": 30,
+  "max_age_days": 21,
+  "per_feed": 10,
+  "feeds": [
+    {
+      "name": "AgFunderNews",
+      "url": "https://agfundernews.com/category/agtech-2/feed",
+      "lang": "en",
+      "region": "Global"
+    },
+    {
+      "name": "Phys.org Agriculture",
+      "url": "https://phys.org/rss-feed/biology-news/agriculture/",
+      "lang": "en",
+      "region": "Global"
+    },
+    {
+      "name": "Google News: agritech (Malaysia edition)",
+      "url": "https://news.google.com/rss/search?q=(agritech+OR+%22precision+agriculture%22+OR+%22smart+farming%22)+when:14d&hl=en-MY&gl=MY&ceid=MY:en",
+      "lang": "en",
+      "region": "Global",
+      "aggregator": true
+    },
+    {
+      "name": "Google News: pertanian Malaysia",
+      "url": "https://news.google.com/rss/search?q=(pertanian+OR+agromakanan+OR+pekebun)+when:14d&hl=ms&gl=MY&ceid=MY:ms",
+      "lang": "ms",
+      "region": "Malaysia",
+      "aggregator": true
+    }
+  ]
+}

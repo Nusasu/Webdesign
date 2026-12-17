@@ -1,0 +1,10 @@
+{
+  "siteUrl": "https://nusasu.github.io/Webdesign/",
+  "defaultLang": "ms",
+  "languages": ["ms", "en"],
+  "defaultAuthor": "Arslan",
+  "routes": {
+    "ms": { "home": "", "news": "berita/", "notes": "catatan-editor/" },
+    "en": { "home": "en/", "news": "en/news/", "notes": "en/editors-note/" }
+  }
+}

@@ -22,7 +22,9 @@ npm run preview   # serve the existing dist/ build
 docs/
   BRAND-GUIDE.txt       Brand rules (source of truth for design decisions)
 src/
-  index.html            Home page (full landing page mockup)
+  i18n/ms.json, en.json All page copy, Bahasa Melayu (default) and English
+  data/site.json        Site URL, routes per language, default Editor's Note byline
+  data/news-feeds.json  News sources for the automatic World agri news page
   styleguide.html       Live reference of logos, tokens and components (noindex)
   styles/main.css       Tailwind entry: fonts, design tokens (@theme), shared utilities
   admin/                Decap CMS dashboard (/admin) and its config.yml
@@ -34,11 +36,12 @@ src/
   favicon.ico/.svg, apple-touch-icon.png, manifest.webmanifest, robots.txt
 cms-auth/               Cloudflare Worker that handles the CMS GitHub login
 scripts/
-  build.mjs             Copies static files from src/ to dist/
+  build.mjs             Copies static files from src/ to dist/, then renders the pages
+  site/                 Page builder: layout, home/news/notes templates, CMS + feed loaders
   dev.mjs               Dev mode: watch + rebuild + local server
   serve.mjs             Zero-dependency static server for dist/
 .github/workflows/
-  deploy.yml            Builds and publishes dist/ to GitHub Pages on push to main
+  deploy.yml            Builds and publishes dist/ on push to main and every 6 hours
 ```
 
 ## Design system
@@ -91,6 +94,43 @@ colour it with the gradient.
 `eyebrow`, `lambda`, `btn-primary`, `btn-secondary`, `card`, `metric`,
 `skip-link`. Buttons are at least 48 px tall for easy tapping.
 
+## Languages
+
+The site is bilingual. Bahasa Melayu is the default at the root (`/`), English
+lives under `/en/`. Every page has a BM | EN switch at the top that opens the
+same page in the other language.
+
+| Page | Bahasa Melayu | English |
+| --- | --- | --- |
+| Home | `/` | `/en/` |
+| World agri news | `/berita/` | `/en/news/` |
+| Editor's Note | `/catatan-editor/` | `/en/editors-note/` |
+| One note | `/catatan-editor/<slug>/` | `/en/editors-note/<slug>/` |
+
+All fixed copy is in `src/i18n/ms.json` and `src/i18n/en.json` (same keys in
+both). Pages are generated from the templates in `scripts/site/pages/`; there is
+no hand-written `index.html` any more. The Malay copy was written by Claude and
+should get a read-through by a native speaker.
+
+## World agri news (automatic)
+
+The news page fills itself from the RSS feeds in `src/data/news-feeds.json`
+(AgFunderNews, Phys.org agriculture, and Google News searches for agritech in
+English and *pertanian* in Malay). Feeds are read at build time, and the deploy
+workflow rebuilds every 6 hours. Only the headline, date, publisher and a short
+extract are shown; each story opens on the publisher's site. Malay headlines
+are listed first on the Malay page, English ones first on the English page.
+
+- A feed that fails is skipped. If all fail, the last good list (kept in the
+  Actions cache, `.cache/news-feed.json`) is used.
+- Stories older than `max_age_days` are dropped; at most `max_items` are shown.
+- To add or remove a source, edit `news-feeds.json`. `keep_if: ["word", ...]`
+  keeps only items mentioning one of the words.
+- Stories added in the CMS (News collection) are pinned at the top as
+  "Nusa Subur's pick", with your summary and optional take.
+- Local builds have no feed access in some environments: `NEWS_FEEDS=off npm run dev`
+  uses the saved list instead of fetching.
+
 ## Editing content (CMS)
 
 Testimonials, world agri news and the Editor's Note are managed with
@@ -101,9 +141,20 @@ to `src/assets/uploads/`; the site redeploys automatically.
 
 - Fields for each section are defined in `src/admin/config.yml`.
 - Login needs the one-time Worker setup in [`cms-auth/README.md`](cms-auth/README.md).
-- Entries with **Hide from site** ticked (`draft: true`) must never be shown.
-  The examples in `src/content/` are placeholders and are hidden.
-- `src/content/` is not copied to `dist/`. Turning entries into pages is the next step.
+- Each entry has a Bahasa Melayu and an English tab, saved as
+  `<slug>.ms.md` and `<slug>.en.md`. Only Malay is required. If English is
+  left empty, the English page shows the Malay text with a short note.
+- Entries with **Hide from site** ticked (`draft: true`) are never shown, and
+  neither is any entry still containing the word `PLACEHOLDER`. The examples in
+  `src/content/` are hidden placeholders. To preview hidden entries locally:
+  `INCLUDE_DRAFTS=1 npm run dev`.
+- **Testimonials**: the section (and its menu link) only appears on the home
+  page once at least one real testimonial is published. Never add made-up ones.
+- **Editor's Note**: diary posts, signed by the Author field (default
+  "Arslan"). To change the default byline, edit `default:` on the Author field in
+  `src/admin/config.yml` and `defaultAuthor` in `src/data/site.json`. Notes
+  already saved keep the name they were saved with.
+- The home page shows the 3 latest headlines and the latest note.
 - Local editing without login: run `npx decap-server` alongside `npm run dev`
   and open http://localhost:5173/admin/.
 
@@ -127,9 +178,8 @@ HTML are relative, so it works under that sub-path and on a custom domain.
 
 ## Open decisions
 
-- Email address for "Get a demo" (button is commented out in `src/index.html` until then)
-- WhatsApp number for the three WhatsApp buttons (`TODO` in `src/index.html`)
+- Email address and WhatsApp number: kept off the site on purpose for now. The
+  number goes in `whatsapp()` in `scripts/site/layout.mjs` (one place for every button)
 - Where the demo form sends its data (Formspree, Google Form, email)
 - Real field-trial figures for the numbers band and the app preview (current values are examples)
-- Primary language(s), and whether to add a second-language version
 - Whether to move to Next.js later (for a blog, CMS, or dashboard login)
