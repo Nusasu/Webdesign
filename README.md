@@ -25,10 +25,14 @@ src/
   index.html            Home page (full landing page mockup)
   styleguide.html       Live reference of logos, tokens and components (noindex)
   styles/main.css       Tailwind entry: fonts, design tokens (@theme), shared utilities
+  admin/                Decap CMS dashboard (/admin) and its config.yml
+  content/              CMS entries as Markdown: testimonials/, news/, editors-notes/
+  assets/uploads/       Photos uploaded through the CMS
   assets/brand/         Logos, emblem, leaf pattern, app icons, share image
   assets/fonts/         Michroma, Λ glyph, Jost 400 (woff2, OFL licensed)
   assets/img/           Photos (export as WebP/AVIF, max ~200 KB each)
   favicon.ico/.svg, apple-touch-icon.png, manifest.webmanifest, robots.txt
+cms-auth/               Cloudflare Worker that handles the CMS GitHub login
 scripts/
   build.mjs             Copies static files from src/ to dist/
   dev.mjs               Dev mode: watch + rebuild + local server
@@ -86,6 +90,22 @@ colour it with the gradient.
 **Components.** `container-page`, `section`, `section-light`, `leaf-pattern`,
 `eyebrow`, `lambda`, `btn-primary`, `btn-secondary`, `card`, `metric`,
 `skip-link`. Buttons are at least 48 px tall for easy tapping.
+
+## Editing content (CMS)
+
+Testimonials, world agri news and the Editor's Note are managed with
+[Decap CMS](https://decapcms.org) at `/admin/` (live: https://nusasu.github.io/Webdesign/admin/).
+Log in with GitHub, pick a section, fill in the form and tap **Publish**. Each
+entry is committed to `src/content/<section>/` as a Markdown file, and photos go
+to `src/assets/uploads/`; the site redeploys automatically.
+
+- Fields for each section are defined in `src/admin/config.yml`.
+- Login needs the one-time Worker setup in [`cms-auth/README.md`](cms-auth/README.md).
+- Entries with **Hide from site** ticked (`draft: true`) must never be shown.
+  The examples in `src/content/` are placeholders and are hidden.
+- `src/content/` is not copied to `dist/`. Turning entries into pages is the next step.
+- Local editing without login: run `npx decap-server` alongside `npm run dev`
+  and open http://localhost:5173/admin/.
 
 ## Performance budget
 

@@ -1,0 +1,12 @@
+# Optional: only needed if you deploy from a computer with `npx wrangler deploy`.
+# The phone steps in README.md use the Cloudflare dashboard instead.
+name = "nusa-cms-auth"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://nusasu.github.io,http://localhost:5173"
+
+# Secrets are set separately, never in this file:
+#   npx wrangler secret put GITHUB_CLIENT_ID
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
