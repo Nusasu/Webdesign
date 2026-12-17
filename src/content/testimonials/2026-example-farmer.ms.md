@@ -1,15 +1,15 @@
 ---
 name: Example Farmer
-role: Owner
+role: Pemilik
 farm: Example Farm (placeholder)
 location: Cameron Highlands, Pahang
-crop: Chilli
+crop: Cili
 quote: >-
-  PLACEHOLDER. Replace this with a real client's own words, and get their OK
-  before you un-hide it.
+  PLACEHOLDER. Gantikan dengan kata-kata sebenar pelanggan, dan dapatkan
+  persetujuan mereka sebelum memaparkannya.
 result:
   value: "+18%"
-  label: yield
+  label: hasil
 date: 2026-12-17
 featured: false
 draft: true

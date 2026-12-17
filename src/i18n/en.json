@@ -1,0 +1,213 @@
+{
+  "lang": "en",
+  "locale": "en-MY",
+  "langName": "English",
+  "langShort": "EN",
+  "meta": {
+    "title": "Nusa Subur | Precision Agrotech",
+    "description": "Soil sensors, drone mapping and automated irrigation, in one platform built for growers."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "home": "Nusa Subur home",
+    "mainNav": "Main",
+    "footerNav": "Footer",
+    "menu": "Menu",
+    "language": "Language",
+    "opensNewTab": "opens in a new tab"
+  },
+  "nav": {
+    "solutions": "Solutions",
+    "how": "How it works",
+    "who": "Who it's for",
+    "testimonials": "Testimonials",
+    "news": "News",
+    "notes": "Editor's Note",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "demo": "Get a demo"
+  },
+  "hero": {
+    "eyebrow": "Precision agrotech",
+    "title": "Growing sm<span class=\"lambda\">a</span>rter with d<span class=\"lambda\">a</span>t<span class=\"lambda\">a</span>",
+    "lead": "Soil sensors, drone mapping and automated irrigation in one platform. Know what every block of your farm needs, and act before the crop shows stress.",
+    "whatsapp": "WhatsApp us",
+    "whatsappText": "Hi Nusa Subur, I'd like to know more about your farm sensors.",
+    "points": ["Set up in one day", "Alerts on WhatsApp", "Works on weak signal"],
+    "card": {
+      "label": "Example field reading: Block C soil moisture 21 percent, below the 25 to 35 percent target. Irrigation scheduled for 5:30.",
+      "block": "Block C · Chilli",
+      "live": "Live",
+      "metric": "Soil moisture",
+      "below": "▼ below target",
+      "target": "Target 25–35%",
+      "range": "Last 24 h",
+      "next": "Irrigation scheduled 05:30 · 18 min"
+    }
+  },
+  "numbers": {
+    "title": "What a season with Nusa Subur looks like",
+    "items": [
+      { "value": "30%", "label": "less water used per hectare" },
+      { "value": "+18%", "label": "yield on monitored blocks" },
+      { "value": "1 day", "label": "to install on a typical farm" },
+      { "value": "15 min", "label": "between every soil reading" }
+    ],
+    "note": "Example figures for the mockup. Replace with field-trial results before launch."
+  },
+  "solutions": {
+    "eyebrow": "One platform",
+    "title": "Three tools, one view of your field",
+    "lead": "Use them together or start with one. Every reading, map and valve shows up in the same app, so you always know what the crop needs and what has been done.",
+    "items": [
+      {
+        "title": "Soil sensors",
+        "text": "Moisture, temperature and nutrient levels at root depth, measured every 15 minutes.",
+        "points": ["Solar powered, no wiring", "Long-range radio, no mobile signal needed in the field", "Stores readings and syncs when back in range"]
+      },
+      {
+        "title": "Drone mapping",
+        "text": "See crop stress across every hectare, weeks before it shows from the ground.",
+        "points": ["Crop health map after every flight", "Finds drainage problems, pests and gaps by block", "Map on your phone within 24 hours"]
+      },
+      {
+        "title": "Automated irrigation",
+        "text": "Valves open when the soil needs water, and close when it doesn't.",
+        "points": ["Runs on live sensor data or your own schedule", "Manual override from your phone", "Fits existing drip and sprinkler lines"]
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From field walk to first alert in a week",
+    "steps": [
+      { "title": "Field visit", "text": "We walk your farm with you, map it by drone and agree where the sensors go." },
+      { "title": "Install", "text": "Our team fits sensors, the farm gateway and valve controllers. Most farms take one day." },
+      { "title": "Monitor", "text": "Readings and crop maps land in the app. Alerts reach you on WhatsApp, in plain words." },
+      { "title": "Automate", "text": "Set your targets once. Irrigation runs itself, and you see every litre used." }
+    ]
+  },
+  "app": {
+    "eyebrow": "The app",
+    "title": "Your whole farm on one screen",
+    "lead": "Open the app between tasks and see, in seconds, which blocks need attention today.",
+    "points": [
+      "<strong>Block health map</strong> from the latest drone flight, coloured by crop vigour.",
+      "<strong>Soil moisture trend</strong> against your target band, block by block.",
+      "<strong>Water used</strong> this season compared with the last one."
+    ],
+    "screen": {
+      "label": "Sample app screen: block health map of 24 blocks and a seven-day soil moisture chart for Block C.",
+      "farm": "Kebun Utara · 12.4 ha",
+      "status": "3 blocks need attention",
+      "updated": "Updated 6 min ago",
+      "health": "Crop health by block",
+      "healthy": "Healthy",
+      "weaker": "Weaker",
+      "stressed": "Stressed",
+      "chart": "Block C soil moisture, 7 days",
+      "target": "Target",
+      "days": ["Mon", "Wed", "Fri", "Sun"],
+      "irrigation": "Irrigation ran",
+      "water": "Water this season",
+      "vsLast": "vs last season",
+      "nextRun": "Next irrigation"
+    }
+  },
+  "who": {
+    "eyebrow": "Who it's for",
+    "title": "Built for the people who run the land",
+    "items": [
+      { "title": "Growers and cooperatives", "text": "Cut water and fertiliser waste without hiring an agronomist. Neighbouring farms in a cooperative can share one gateway and split the cost.", "link": "Plan a field visit →" },
+      { "title": "Estates and plantations", "text": "Block-by-block visibility across hundreds of hectares, with weekly reports your field managers can act on the same day.", "link": "Talk to our team →" },
+      { "title": "Agribusiness and investors", "text": "Verified field data for supply planning, crop financing and sustainability reporting, from the farms you work with.", "link": "Discuss a partnership →" }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "From the field",
+    "title": "What growers say"
+  },
+  "updates": {
+    "eyebrow": "News and notes",
+    "title": "What's happening in agriculture, and at Nusa Subur",
+    "newsTitle": "World agri news",
+    "allNews": "All news →",
+    "noteTitle": "Editor's Note",
+    "allNotes": "All notes →",
+    "readNote": "Read the note →",
+    "noNews": "News will appear here soon.",
+    "noNotes": "Our first note from the field is coming soon."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions growers ask",
+    "lead": "Something else on your mind? Ask us on WhatsApp and a real person will answer.",
+    "items": [
+      { "q": "My farm has poor mobile signal. Will it work?", "a": "Yes. Sensors talk to a gateway on your farm by long-range radio, not mobile data. The gateway keeps every reading and sends it as soon as any signal is available, even 2G." },
+      { "q": "Which crops does it work for?", "a": "Any crop you irrigate, in open field or under cover. Tell us yours and we'll show you a setup that fits your blocks and water source." },
+      { "q": "Do I have to buy everything at once?", "a": "No. Most growers start with sensors on one or two blocks, then add drone mapping and automated valves once they see the results." },
+      { "q": "How much does it cost?", "a": "It depends on farm size and the tools you choose. After the field visit we give you a fixed quote, with no surprises later." },
+      { "q": "Who installs and looks after the equipment?", "a": "Our field team installs everything and checks it each season. If a sensor stops reporting, the app tells us and we come to fix it." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get a demo",
+    "title": "See it on your f<span class=\"lambda\">a</span>rm",
+    "lead": "Tell us your crop and farm size. We'll set up a walkthrough using your own field conditions, and visit if you're nearby.",
+    "chatTitle": "Prefer to chat?",
+    "chatText": "Send us a message on WhatsApp. We usually reply within one working day.",
+    "whatsappText": "Hi Nusa Subur, I'd like a demo.",
+    "name": "Your name",
+    "phone": "WhatsApp or phone",
+    "location": "Farm location",
+    "locationHint": "Town or district",
+    "crop": "Main crop",
+    "cropHint": "e.g. chilli, durian, paddy",
+    "size": "Farm size",
+    "sizes": ["Under 2 ha", "2–10 ha", "10–100 ha", "Over 100 ha"],
+    "interest": "Interested in",
+    "interests": ["Soil sensors", "Drone mapping", "Automated irrigation"],
+    "submit": "Request a demo",
+    "privacy": "We only use your details to arrange the demo."
+  },
+  "footer": {
+    "tagline": "Precision agrotech"
+  },
+  "actionBar": {
+    "whatsapp": "WhatsApp",
+    "whatsappText": "Hi Nusa Subur, I'd like to know more.",
+    "demo": "Demo"
+  },
+  "news": {
+    "title": "World agri news",
+    "metaTitle": "World agriculture news | Nusa Subur",
+    "description": "Agriculture and agritech news from around the world, gathered for growers in Malaysia.",
+    "lead": "Headlines from trusted agriculture and agritech sources around the world, updated several times a day. Each story opens on the publisher's own site.",
+    "disclaimer": "Headlines and short extracts come from the original publishers. Nusa Subur does not write or edit these stories.",
+    "pick": "Nusa Subur's pick",
+    "ourTake": "Our take",
+    "readAt": "Read at {source}",
+    "inLang": { "en": "In English", "ms": "In Malay" },
+    "updated": "Updated {date}",
+    "empty": "No news to show right now. Check back soon."
+  },
+  "notes": {
+    "title": "Editor's Note",
+    "metaTitle": "Editor's Note | Nusa Subur",
+    "description": "A diary from the Nusa Subur team: field visits, pilots and what we are building.",
+    "lead": "A diary from the field and the office: where we have been, who we met and what we are building.",
+    "by": "By {author}",
+    "back": "← All notes",
+    "read": "Read →",
+    "otherLang": "This note is only available in Bahasa Melayu.",
+    "empty": "Our first note is coming soon. Follow along here to see what the team is up to."
+  },
+  "tags": {
+    "Field visit": "Field visit",
+    "Product": "Product",
+    "Team": "Team",
+    "Pilot": "Pilot",
+    "Event": "Event",
+    "Milestone": "Milestone"
+  }
+}

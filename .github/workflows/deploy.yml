@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild every 6 hours so the World agri news page picks up new headlines.
+  # (GitHub pauses scheduled runs if the repo has no activity for 60 days;
+  # any push or a manual run from the Actions tab turns them back on.)
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +29,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Last good news headlines, used if every feed is down during a build.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: news-${{ github.run_id }}
+          restore-keys: news-
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

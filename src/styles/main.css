@@ -229,3 +229,33 @@
   &::after { transform: translateY(-50%) rotate(90deg); }
   details[open] &::after { transform: translateY(-50%) rotate(0deg); }
 }
+
+/*
+ * Long-form text from the CMS (Editor's Note). prose-note sits on a light
+ * section; prose-dark is for short Markdown on navy (news "Our take").
+ */
+@utility prose-note {
+  @apply text-lg text-navy-950;
+  & > * + * { @apply mt-5; }
+  & :where(h2) { @apply mt-10 text-h2; }
+  & :where(h3) { @apply mt-8 text-h3; }
+  & :where(ul) { @apply list-disc space-y-2 pl-6; }
+  & :where(ol) { @apply list-decimal space-y-2 pl-6; }
+  & :where(blockquote) { @apply border-l-4 border-green pl-5 text-slate italic; }
+  & :where(img) { @apply my-8 w-full rounded-card; }
+  & :where(a) { @apply text-teal-700 underline; }
+  & :where(strong, b) { @apply text-navy-950; }
+  & :where(hr) { @apply my-10 border-line-light; }
+}
+@utility prose-dark {
+  & > * + * { @apply mt-3; }
+  & :where(ul) { @apply list-disc space-y-1 pl-5; }
+  & :where(ol) { @apply list-decimal space-y-1 pl-5; }
+}
+
+/* Header menu on phones: hide the default disclosure marker */
+@utility menu {
+  & > summary { list-style: none; }
+  & > summary::-webkit-details-marker { display: none; }
+  &[open] > summary { @apply border-soft-cyan text-white; }
+}
