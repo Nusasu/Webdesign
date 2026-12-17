@@ -16,9 +16,12 @@ One-time setup, about 15 minutes. Every step works in a phone browser
 3. Name it `nusa-cms-auth` and tap **Deploy**.
 4. Copy the address it shows, which looks like
    `https://nusa-cms-auth.<your-name>.workers.dev`. You need it in steps 2 and 4.
-5. Tap **Edit code**. Delete everything in the editor, paste the full contents of
-   [`worker.js`](https://raw.githubusercontent.com/Nusasu/Webdesign/main/cms-auth/worker.js)
-   (open the link, select all, copy), then tap **Deploy**.
+5. Tap **Edit code**. Delete everything in the editor, then paste the full
+   contents of [`worker.js`](https://github.com/Nusasu/Webdesign/blob/main/cms-auth/worker.js).
+   Easiest way: open that link and tap the **Copy raw file** button (two
+   overlapping squares, top right of the code). Then tap **Deploy**.
+   (Before this PR is merged the file is only on the
+   [`claude/project-thread-vsudn8` branch](https://github.com/Nusasu/Webdesign/blob/claude/project-thread-vsudn8/cms-auth/worker.js).)
 
 ## 2. Create the GitHub login app
 
