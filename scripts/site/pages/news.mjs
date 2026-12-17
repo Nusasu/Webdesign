@@ -15,7 +15,7 @@ function pickCard(entry, t, lang, root) {
             <h2 class="mt-3 font-sans text-xl normal-case tracking-normal">${esc(data.title)}</h2>
             <p class="mt-2">${esc(data.summary)}</p>
             ${body ? `<div class="prose-dark mt-4 border-l-2 border-green/60 pl-4"><p class="text-xs uppercase tracking-widest text-green">${esc(t.news.ourTake)}</p>${markdown(body, root)}</div>` : ''}
-            ${url ? `<a class="mt-4 inline-flex items-center gap-2" href="${esc(url)}" target="_blank" rel="noopener">${fill(t.news.readAt, { source: data.source_name })}<svg class="size-4" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (${esc(t.a11y.opensNewTab)})</span></a>` : ''}
+            ${url ? `<a class="mt-4 inline-flex items-center gap-2" href="${esc(url)}" target="_blank" rel="noopener" data-leave="${esc(data.source_name)}">${fill(t.news.readAt, { source: data.source_name })}<svg class="size-4" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (${esc(t.a11y.opensNewTab)})</span></a>` : ''}
           </article>
         </li>`;
 }
@@ -28,7 +28,7 @@ function feedItem(item, t, lang) {
             <span>${esc(item.source)}</span><span aria-hidden="true">·</span><time datetime="${isoDate(item.date)}">${formatDate(item.date, lang)}</time>${otherLang}
           </p>
           <h2 class="mt-2 font-sans text-lg normal-case tracking-normal" lang="${item.lang}">
-            <a class="text-white hover:text-lime" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}<svg class="ml-1.5 inline size-4 align-[-0.1em] text-mist" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (${esc(t.a11y.opensNewTab)})</span></a>
+            <a class="text-white hover:text-lime" href="${esc(item.url)}" target="_blank" rel="noopener" data-leave="${esc(item.source)}">${esc(item.title)}<svg class="ml-1.5 inline size-4 align-[-0.1em] text-mist" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (${esc(t.a11y.opensNewTab)})</span></a>
           </h2>
           ${item.summary ? `<p class="mt-2 text-sm" lang="${item.lang}">${esc(item.summary)}</p>` : ''}
         </li>`;

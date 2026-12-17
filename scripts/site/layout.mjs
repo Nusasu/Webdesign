@@ -1,6 +1,6 @@
 // Page shell shared by every page: <head>, header with language switch,
 // footer and the phone action bar.
-import { esc, rootFrom, route, site, strings } from './util.mjs';
+import { esc, fill, rootFrom, route, site, strings } from './util.mjs';
 
 // Reusable icons (stroke icons, inherit currentColor)
 export const ICONS = `<svg width="0" height="0" class="absolute" aria-hidden="true">
@@ -19,6 +19,59 @@ export const ICONS = `<svg width="0" height="0" class="absolute" aria-hidden="tr
 
 // TODO: add the WhatsApp number once it can be published, e.g. https://wa.me/60123456789?text=...
 export const whatsapp = (message) => `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+/**
+ * Asks before a news link opens the publisher's site in a new tab.
+ * Uses the native <dialog> (Esc closes it, focus stays inside while open).
+ * Without JavaScript the links still open in a new tab.
+ */
+function leaveDialog(t) {
+  return `
+  <dialog id="leave" class="leave-dialog" aria-labelledby="leave-title" aria-describedby="leave-text">
+    <form method="dialog" class="card bg-navy-900 p-6 sm:p-8">
+      <span class="grid size-12 place-items-center rounded-xl border border-navy-700 bg-navy-950 text-soft-cyan"><svg class="size-6" aria-hidden="true"><use href="#i-external"/></svg></span>
+      <h2 id="leave-title" class="mt-5 text-h3">${esc(t.leave.title)}</h2>
+      <p id="leave-text" class="mt-3">${fill(t.leave.text, { source: '\u0000' }).replace('\u0000', '<strong data-leave-source></strong>')}</p>
+      <label class="mt-5 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-mist">
+        <input type="checkbox" name="remember" class="size-5 accent-green">${esc(t.leave.remember)}
+      </label>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
+        <button value="go" class="btn-primary flex-1 px-4 tracking-[0.18em]" autofocus>${esc(t.leave.continue)}</button>
+        <button value="stay" class="btn-secondary flex-1 px-4 tracking-[0.18em]">${esc(t.leave.stay)}</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('leave');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      const KEY = 'nusa-leave-ok';
+      const remembered = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
+      let link = null;
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-leave]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || remembered()) return;
+        e.preventDefault();
+        link = a;
+        dialog.querySelector('[data-leave-source]').textContent = a.dataset.leave || a.hostname;
+        dialog.returnValue = '';
+        dialog.showModal();
+      });
+      // Tap outside the box = stay.
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close('stay'); });
+      dialog.addEventListener('close', () => {
+        const box = dialog.querySelector('[name=remember]');
+        if (dialog.returnValue === 'go' && link) {
+          if (box.checked) { try { sessionStorage.setItem(KEY, '1'); } catch {} }
+          window.open(link.href, '_blank', 'noopener');
+        }
+        box.checked = false;
+        link?.focus();
+        link = null;
+      });
+    })();
+  </script>`;
+}
 
 /**
  * @param {object} page
@@ -157,6 +210,7 @@ ${body}
       <a class="btn-secondary flex-1 px-3 tracking-[0.2em]" href="${anchor('contact')}">${esc(t.actionBar.demo)}</a>
     </div>
   </div>
+${body.includes('data-leave=') ? leaveDialog(t) : ''}
   <script>
     // Hide the phone action bar while the home hero (with its own buttons) or the demo form is on screen,
     // and close the menu after a link in it is tapped.
