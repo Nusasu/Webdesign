@@ -27,7 +27,7 @@ local_backend: true
 
 site_url: https://nusasu.github.io/Webdesign/
 display_url: https://nusasu.github.io/Webdesign/
-logo_url: https://nusasu.github.io/Webdesign/assets/icons/favicon.svg
+logo_url: https://nusasu.github.io/Webdesign/favicon.svg
 
 # Uploaded photos are committed to the repo here.
 # Keep phone photos reasonable: they will be resized when the pages are built.
