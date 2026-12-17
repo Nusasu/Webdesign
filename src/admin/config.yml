@@ -8,8 +8,7 @@ backend:
   branch: main
   # GitHub Pages has no login server, so sign-in goes through our small
   # Cloudflare Worker (see cms-auth/README.md).
-  # TODO: replace with the Worker's real address once it is deployed.
-  base_url: https://nusa-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://nusa-cms-auth.muhdhidayat10.workers.dev
   auth_endpoint: auth
   # The repo is public, so the login only asks for access to public repos.
   auth_scope: public_repo
