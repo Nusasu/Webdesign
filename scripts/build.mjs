@@ -6,7 +6,8 @@ import { join, relative } from 'node:path';
 
 const SRC = 'src';
 const DIST = 'dist';
-const SKIP = new Set([join(SRC, 'styles')]);
+// styles: compiled by Tailwind. content: CMS source files, rendered into pages by a later build step.
+const SKIP = new Set([join(SRC, 'styles'), join(SRC, 'content')]);
 
 const filter = (path) => ![...SKIP].some((dir) => path === dir || path.startsWith(dir + '/') || path.startsWith(dir + '\\'));
 

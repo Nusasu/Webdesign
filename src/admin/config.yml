@@ -1,0 +1,149 @@
+# Decap CMS configuration. Docs: https://decapcms.org/docs/configuration-options/
+# Each collection below becomes a section in the /admin dashboard. Entries are
+# saved as Markdown files (front matter + body) in src/content/<collection>/.
+
+backend:
+  name: github
+  repo: Nusasu/Webdesign
+  branch: main
+  # GitHub Pages has no login server, so sign-in goes through our small
+  # Cloudflare Worker (see cms-auth/README.md).
+  # TODO: replace with the Worker's real address once it is deployed.
+  base_url: https://nusa-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  auth_endpoint: auth
+  # The repo is public, so the login only asks for access to public repos.
+  auth_scope: public_repo
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}” (via CMS)'
+    update: 'Update {{collection}} “{{slug}}” (via CMS)'
+    delete: 'Delete {{collection}} “{{slug}}” (via CMS)'
+    uploadMedia: 'Upload “{{path}}” (via CMS)'
+    deleteMedia: 'Delete “{{path}}” (via CMS)'
+
+# Lets you edit content on your own computer without logging in:
+# run `npx decap-server` next to `npm run dev`, then open
+# http://localhost:5173/admin/. Ignored on the live site.
+local_backend: true
+
+site_url: https://nusasu.github.io/Webdesign/
+display_url: https://nusasu.github.io/Webdesign/
+logo_url: https://nusasu.github.io/Webdesign/assets/icons/favicon.svg
+
+# Uploaded photos are committed to the repo here.
+# Keep phone photos reasonable: they will be resized when the pages are built.
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+# Language: English for now. To add Bahasa Melayu later, uncomment this block
+# and add `i18n: true` to each collection and to the fields to translate.
+# i18n:
+#   structure: multiple_files
+#   locales: [en, ms]
+#   default_locale: en
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------------------
+  - name: testimonials
+    label: Testimonials
+    label_singular: Testimonial
+    description: What farmers and partners say about Nusa Subur. Shown on the home page slider and the testimonials page.
+    folder: src/content/testimonials
+    create: true
+    editor: { preview: false }  # full-width form, easier on a phone
+    slug: '{{year}}-{{fields.name}}'
+    identifier_field: name
+    summary: '{{name}} · {{farm}} ({{crop}})'
+    sortable_fields: [date, name, featured]
+    view_filters:
+      - { label: Featured, field: featured, pattern: true }
+      - { label: Hidden, field: draft, pattern: true }
+    fields:
+      - { label: Client name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, required: false, hint: 'For example: Owner, Farm manager, Cooperative chair' }
+      - { label: Farm or company, name: farm, widget: string }
+      - { label: Location, name: location, widget: string, hint: 'Town and state, for example: Cameron Highlands, Pahang' }
+      - { label: Crop, name: crop, widget: string, hint: 'For example: Chilli, Durian, Oil palm, Rice' }
+      - { label: Quote, name: quote, widget: text, hint: 'Their words, 1 to 3 sentences. Keep it real; get their OK before publishing.' }
+      - { label: Photo, name: photo, widget: image, required: false, choose_url: false }
+      - { label: Photo description, name: photo_alt, widget: string, required: false, hint: 'Describes the photo for screen readers, for example: Encik Ali in his chilli greenhouse' }
+      - label: Result
+        name: result
+        widget: object
+        required: false
+        collapsed: true
+        hint: Optional headline number, for example +18% yield
+        fields:
+          - { label: Figure, name: value, widget: string, required: false, hint: 'For example: +18%, -30%, 3 months' }
+          - { label: Measured as, name: label, widget: string, required: false, hint: 'For example: yield, water use, payback' }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'D MMM YYYY', time_format: false, default: '{{now}}' }
+      - { label: Feature on home page, name: featured, widget: boolean, default: true, required: false }
+      - { label: Hide from site, name: draft, widget: boolean, default: false, required: false }
+
+  # ---------------------------------------------------------------------------
+  - name: news
+    label: World agri news
+    label_singular: News story
+    description: Short summaries of agriculture news from around the world, each linking to the original source.
+    folder: src/content/news
+    create: true
+    editor: { preview: false }  # full-width form, easier on a phone
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date}} · {{title}} ({{source_name}})'
+    sortable_fields: [date, title, region]
+    view_groups:
+      - { label: Region, field: region }
+    fields:
+      - { label: Headline, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'D MMM YYYY', time_format: false, default: '{{now}}' }
+      - { label: Summary, name: summary, widget: text, hint: 'In your own words, 2 to 4 sentences: what happened and why it matters to farmers.' }
+      - { label: Source name, name: source_name, widget: string, hint: 'For example: FAO, Reuters, The Star' }
+      - { label: Source link, name: source_url, widget: string, pattern: ['^https?://', 'Must be a full web address starting with https://'] }
+      - label: Region
+        name: region
+        widget: select
+        default: Global
+        options: [Global, Malaysia, Southeast Asia, Asia, Africa, Europe, Americas, Oceania]
+      - label: Topic
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options: [Climate, Water, Prices & markets, Policy, Technology, Crops, Livestock, Food security]
+      - { label: Image, name: image, widget: image, required: false, choose_url: false, hint: 'Use your own photo or one you have rights to. Do not copy the source article image.' }
+      - { label: Image description, name: image_alt, widget: string, required: false }
+      - { label: Your take (optional), name: body, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: 'A longer comment from Nusa Subur, if you want one.' }
+      - { label: Hide from site, name: draft, widget: boolean, default: false, required: false }
+      # Marks how the story got here, so automatic feed items can be added later.
+      - { label: Origin, name: origin, widget: hidden, default: curated }
+
+  # ---------------------------------------------------------------------------
+  - name: editors-notes
+    label: Editor’s Note
+    label_singular: Editor’s Note
+    description: Diary-style updates on what Nusa Subur is up to, from the field and the office.
+    folder: src/content/editors-notes
+    create: true
+    editor: { preview: false }  # full-width form, easier on a phone
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date}} · {{title}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'D MMM YYYY', time_format: false, default: '{{now}}' }
+      # TODO: change the default once the byline is decided.
+      - { label: Author, name: author, widget: string, default: Nusa Subur }
+      - { label: Cover image, name: cover, widget: image, required: false, choose_url: false }
+      - { label: Cover description, name: cover_alt, widget: string, required: false }
+      - { label: Short intro, name: excerpt, widget: text, required: false, hint: 'One or two sentences shown on cards and in link previews.' }
+      - { label: Story, name: body, widget: markdown }
+      - label: Tags
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options: [Field visit, Product, Team, Pilot, Event, Milestone]
+      - { label: Hide from site, name: draft, widget: boolean, default: false, required: false }
