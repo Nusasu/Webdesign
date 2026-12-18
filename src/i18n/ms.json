@@ -7,7 +7,7 @@
     "contact": "Hubungi",
     "notes": "Catatan Editor",
     "demo": "Demo",
-    "how": "Cara berfungsi",
+    "how": "Cara fungsi",
     "news": "Berita",
     "testimonials": "Testimoni",
     "shop": "Kedai",
@@ -17,7 +17,7 @@
   },
   "hero": {
     "eyebrow": "Agroteknologi Tepat",
-    "title": "Bertani lebih *tepat* dengan *data*",
+    "title": "Bertani *tepat* dengan *data*",
     "lead": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform. Ketahui keperluan setiap blok ladang anda, dan bertindak sebelum tanaman menunjukkan tanda kemerosotan kesihatan.",
     "whatsapp": "WhatsApp kami",
     "whatsappText": "Hai Nusa Subur, saya ingin tahu lebih lanjut tentang sensor ladang anda.",
@@ -237,8 +237,8 @@
     "title": "Lihat di *ladang* anda",
     "lead": "Beritahu kami saiz ladang anda. Kami sediakan demo berdasarkan keadaan ladang anda sendiri, dan datang melawat jika anda berhampiran.",
     "locationHint": "Bandar atau daerah",
-    "whatsappText": "Hai Nusa Subur, berminat untuk mengetahui lebih lanjut tentang produk anda.",
-    "followText": "Belum bersedia untuk berbual? Ikuti kami untuk tip ladang dan berita terkini."
+    "followText": "Belum bersedia untuk berbual? Ikuti kami untuk tip ladang dan berita terkini.",
+    "whatsappText": "Hai Nusa Subur, berminat untuk mengetahui lebih lanjut tentang produk anda."
   },
   "footer": {
     "tagline": "Agroteknologi Tepat",
@@ -278,42 +278,9 @@
     "otherLang": "Catatan ini hanya tersedia dalam Bahasa Inggeris."
   },
   "shop": {
-    "title": "Kedai",
-    "metaTitle": "Kedai: sensor dan peralatan ladang pintar | Nusa Subur",
-    "description": "Sensor, peralatan pintar dan alatan untuk ladang tanaman, ternakan dan perikanan daripada Nusa Subur. Pesan melalui WhatsApp dan kami sahkan stok, penghantaran dan bayaran dengan anda.",
-    "lead": "Sensor, peralatan pintar dan alatan untuk ladang tanaman, ternakan dan perikanan. Tekan **Pesan di WhatsApp**: kami sahkan stok, penghantaran dan bayaran dengan anda sebelum sebarang caj.",
-    "jump": "Sektor",
-    "sectors": {
-      "crops": "Tanaman",
-      "livestock": "Ternakan",
-      "fisheries": "Perikanan"
-    },
-    "categories": {
-      "Sensors": "Sensor",
-      "Irrigation": "Pengairan",
-      "Drone services": "Perkhidmatan dron",
-      "Feeding": "Pemberian makanan",
-      "Aeration & water quality": "Pengudaraan & kualiti air",
-      "Farm tools": "Alatan ladang",
-      "Starter packages": "Pakej permulaan",
-      "Spare parts": "Alat ganti"
-    },
-    "stock": {
-      "in_stock": "Ada stok",
-      "to_order": "Tempahan",
-      "out_of_stock": "Habis stok"
-    },
-    "askPrice": "Tanya harga",
-    "order": "Pesan di WhatsApp",
-    "ask": "Tanya di WhatsApp",
-    "orderText": "Hai Nusa Subur, saya nak pesan: {product} ({price}). {link}",
-    "askText": "Hai Nusa Subur, saya nak tanya tentang: {product}. {link}",
     "details": "Butiran →",
+    "askText": "Hai Nusa Subur, saya nak tanya tentang: {product}. {link}",
     "back": "← Semua produk",
-    "specs": "Spesifikasi",
-    "otherLang": "Produk ini hanya diterangkan dalam Bahasa Inggeris.",
-    "noPhoto": "Tiada gambar lagi",
-    "howTitle": "Cara memesan",
     "steps": [
       {
         "title": "Tekan Pesan di WhatsApp",
@@ -328,8 +295,41 @@
         "text": "Bayar melalui pindahan bank setelah setuju. Kami hantar atau pasang, dan bantu anda mula guna."
       }
     ],
+    "howTitle": "Cara memesan",
+    "empty": "Produk pertama kami akan tiba tidak lama lagi. Hantar mesej WhatsApp untuk bertanya tentang sensor dan peralatan pintar untuk tanaman, ternakan atau kolam ikan anda.",
+    "sectors": {
+      "crops": "Tanaman",
+      "livestock": "Ternakan",
+      "fisheries": "Perikanan"
+    },
+    "jump": "Sektor",
+    "order": "Pesan di WhatsApp",
+    "askPrice": "Tanya harga",
+    "noPhoto": "Tiada gambar lagi",
     "note": "Harga dalam RM. Penghantaran dan pemasangan disebut harga berasingan.",
-    "empty": "Produk pertama kami akan tiba tidak lama lagi. Hantar mesej WhatsApp untuk bertanya tentang sensor dan peralatan pintar untuk tanaman, ternakan atau kolam ikan anda."
+    "metaTitle": "Kedai: sensor dan peralatan ladang pintar | Nusa Subur",
+    "stock": {
+      "in_stock": "Ada stok",
+      "to_order": "Tempahan",
+      "out_of_stock": "Habis stok"
+    },
+    "specs": "Spesifikasi",
+    "title": "Kedai",
+    "ask": "Tanya di WhatsApp",
+    "orderText": "Hai Nusa Subur, saya nak pesan: {product} ({price}). {link}",
+    "categories": {
+      "Sensors": "Sensor",
+      "Irrigation": "Pengairan",
+      "Drone services": "Perkhidmatan dron",
+      "Feeding": "Pemberian makanan",
+      "Aeration & water quality": "Pengudaraan & kualiti air",
+      "Farm tools": "Alatan ladang",
+      "Starter packages": "Pakej permulaan",
+      "Spare parts": "Alat ganti"
+    },
+    "lead": "Sensor, peralatan pintar dan alatan untuk ladang tanaman, ternakan dan perikanan. Tekan **Pesan di WhatsApp**: kami sahkan stok, penghantaran dan bayaran dengan anda sebelum sebarang caj.",
+    "description": "Sensor, peralatan pintar dan alatan untuk ladang tanaman, ternakan dan perikanan daripada Nusa Subur. Pesan melalui WhatsApp dan kami sahkan stok, penghantaran dan bayaran dengan anda.",
+    "otherLang": "Produk ini hanya diterangkan dalam Bahasa Inggeris."
   },
   "leave": {
     "title": "Buka berita ini?",
@@ -351,15 +351,15 @@
     "description": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform untuk pekebun dan petani."
   },
   "a11y": {
-    "skip": "Langkau ke kandungan",
-    "home": "Laman utama Nusa Subur",
-    "mainNav": "Utama",
+    "socialLink": "Nusa Subur di {platform}",
     "footerNav": "Kaki halaman",
-    "menu": "Menu",
-    "language": "Bahasa",
-    "opensNewTab": "dibuka dalam tab baharu",
-    "toTop": "Kembali ke atas",
+    "mainNav": "Utama",
     "social": "Media sosial",
-    "socialLink": "Nusa Subur di {platform}"
+    "language": "Bahasa",
+    "toTop": "Kembali ke atas",
+    "opensNewTab": "dibuka dalam tab baharu",
+    "home": "Laman utama Nusa Subur",
+    "menu": "Menu",
+    "skip": "Langkau ke kandungan"
   }
 }
