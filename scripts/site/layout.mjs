@@ -38,39 +38,28 @@ function leaveDialog(t) {
         <button value="stay" class="btn-secondary min-h-11 px-2 text-[0.65rem] tracking-[0.15em]">${esc(t.leave.stay)}</button>
         <button value="go" class="btn-primary min-h-11 px-2 text-[0.65rem] tracking-[0.15em]" autofocus>${esc(t.leave.continue)}</button>
       </div>
-      <label class="mt-3 flex min-h-10 cursor-pointer items-center justify-center gap-2 text-xs text-mist">
-        <input type="checkbox" name="remember" class="size-4 accent-green">${esc(t.leave.remember)}
-      </label>
     </form>
   </dialog>
   <script>
     (() => {
       const dialog = document.getElementById('leave');
       if (!dialog || typeof dialog.showModal !== 'function') return;
-      const KEY = 'nusa-leave-ok';
-      const remembered = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
       let link = null;
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a[data-leave]');
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || remembered()) return;
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         link = a;
         dialog.querySelector('[data-leave-source]').textContent = a.dataset.leave || a.hostname;
-        dialog.returnValue = '';
         dialog.showModal();
+      });
+      // Open the story straight from the button tap, so popup blockers allow the new tab.
+      dialog.querySelector('button[value=go]').addEventListener('click', () => {
+        if (link) window.open(link.href, '_blank', 'noopener');
       });
       // Tap outside the box = stay.
       dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close('stay'); });
-      dialog.addEventListener('close', () => {
-        const box = dialog.querySelector('[name=remember]');
-        if (dialog.returnValue === 'go' && link) {
-          if (box.checked) { try { sessionStorage.setItem(KEY, '1'); } catch {} }
-          window.open(link.href, '_blank', 'noopener');
-        }
-        box.checked = false;
-        link?.focus();
-        link = null;
-      });
+      dialog.addEventListener('close', () => { link?.focus(); link = null; });
     })();
   </script>`;
 }

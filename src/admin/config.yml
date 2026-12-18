@@ -482,7 +482,6 @@ collections:
               - { label: 'Text', name: 'text', widget: string, hint: 'Keep the {curly} words as they are: they are filled in automatically.' }
               - { label: 'Continue', name: 'continue', widget: string }
               - { label: 'Stay', name: 'stay', widget: string }
-              - { label: 'Remember', name: 'remember', widget: string }
           - label: 'Editor''s Note tag names'
             name: 'tags'
             widget: object
@@ -828,7 +827,6 @@ collections:
               - { label: 'Text', name: 'text', widget: string, hint: 'Keep the {curly} words as they are: they are filled in automatically.' }
               - { label: 'Continue', name: 'continue', widget: string }
               - { label: 'Stay', name: 'stay', widget: string }
-              - { label: 'Remember', name: 'remember', widget: string }
           - label: 'Editor''s Note tag names'
             name: 'tags'
             widget: object

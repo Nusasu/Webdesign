@@ -206,8 +206,7 @@
     "title": "Open this story?",
     "text": "It opens on {source} in a new tab.",
     "continue": "Continue",
-    "stay": "Stay here",
-    "remember": "Don't ask again"
+    "stay": "Stay here"
   },
   "tags": {
     "Field visit": "Field visit",
