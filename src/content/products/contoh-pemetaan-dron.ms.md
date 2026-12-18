@@ -1,5 +1,6 @@
 ---
 name: Pemetaan dron kesihatan tanaman (CONTOH)
+sector: crops
 category: Drone services
 unit: sehektar
 stock: in_stock

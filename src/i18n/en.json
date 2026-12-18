@@ -207,15 +207,23 @@
   },
   "shop": {
     "title": "Shop",
-    "metaTitle": "Shop: sensors, irrigation and farm tools | Nusa Subur",
-    "description": "Soil sensors, irrigation kits, drone services and farm tools from Nusa Subur. Order on WhatsApp and we confirm stock, delivery and payment with you.",
-    "lead": "Sensors, irrigation kits and farm tools we use on our own pilot farms. Tap **Order on WhatsApp**: we confirm stock, delivery and payment with you before anything is charged.",
-    "jump": "Categories",
+    "metaTitle": "Shop: sensors and smart farm equipment | Nusa Subur",
+    "description": "Sensors, smart equipment and tools for crop, livestock and fish farms from Nusa Subur. Order on WhatsApp and we confirm stock, delivery and payment with you.",
+    "lead": "Sensors, smart equipment and tools for crop, livestock and fish farms. Tap **Order on WhatsApp**: we confirm stock, delivery and payment with you before anything is charged.",
+    "jump": "Sectors",
+    "sectors": {
+      "crops": "Crops",
+      "livestock": "Livestock",
+      "fisheries": "Fisheries"
+    },
     "categories": {
       "Sensors": "Sensors",
       "Irrigation": "Irrigation",
       "Drone services": "Drone services",
+      "Feeding": "Feeding",
+      "Aeration & water quality": "Aeration & water quality",
       "Farm tools": "Farm tools",
+      "Starter packages": "Starter packages",
       "Spare parts": "Spare parts"
     },
     "stock": {
@@ -249,7 +257,7 @@
       }
     ],
     "note": "Prices in RM. Delivery and installation are quoted separately.",
-    "empty": "Our first products are coming soon. Message us on WhatsApp to ask about sensors, irrigation kits or drone mapping."
+    "empty": "Our first products are coming soon. Message us on WhatsApp to ask about sensors and smart equipment for your crops, livestock or fish ponds."
   },
   "leave": {
     "title": "Open this story?",

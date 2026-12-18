@@ -1,4 +1,5 @@
-// Shop (Kedai): product list grouped by category, and one page per product.
+// Shop (Kedai): products grouped by sector (crops, livestock, fisheries), then
+// by category once a sector has many products, and one page per product.
 // There is no cart or online payment yet: every product has an "Order on
 // WhatsApp" button that opens a chat with the product name, price and link
 // already typed. Products are managed in /admin under "Shop products".
@@ -11,11 +12,18 @@ export const CATEGORIES = {
   Sensors: 'i-sensor',
   Irrigation: 'i-drop',
   'Drone services': 'i-drone',
+  Feeding: 'i-box',
+  'Aeration & water quality': 'i-drop',
   'Farm tools': 'i-tool',
+  'Starter packages': 'i-box',
   'Spare parts': 'i-box',
 };
 const ORDER = Object.keys(CATEGORIES);
-/** Products are split into one section per category once there are more than this many. */
+/** The three sectors, in page order, with their icons. Keys match the CMS "Sector" field. */
+export const SECTORS = { crops: 'i-sprout', livestock: 'i-barn', fisheries: 'i-fish' };
+const SECTOR_ORDER = Object.keys(SECTORS);
+const sectorOf = (data) => (SECTORS[data.sector] ? data.sector : 'crops');
+/** Inside a sector, products are split into one section per category once there are more than this many. */
 const GROUP_FROM = 6;
 
 const STOCK_STYLE = {
@@ -40,9 +48,11 @@ const priceLine = (data, t, lang) => (hasPrice(data) ? `${formatPrice(data.price
 
 /** Products sorted by category order, then "Show first", then name. */
 export function sortProducts(products, lang) {
+  const sec = (p) => SECTOR_ORDER.indexOf(sectorOf(p.byLang[lang].data));
   const cat = (p) => (ORDER.indexOf(p.byLang[lang].data.category) + ORDER.length + 1) % (ORDER.length + 1);
   return [...products].sort(
     (a, b) =>
+      sec(a) - sec(b) ||
       cat(a) - cat(b) ||
       (b.byLang[lang].data.featured === true) - (a.byLang[lang].data.featured === true) ||
       String(a.byLang[lang].data.name).localeCompare(String(b.byLang[lang].data.name), lang),
@@ -70,7 +80,7 @@ function photo(data, root, t, cls) {
   // No photo yet: a quiet tile with the category icon, so the grid stays even.
   // Kept short on phones so the price and Order button stay near the top of the screen.
   return `<div class="${cls.replace('aspect-[4/3]', 'aspect-[5/2] sm:aspect-[4/3]')} grid place-items-center bg-navy-950 text-navy-700" role="img" aria-label="${esc(t.shop.noPhoto)}">
-              <svg class="size-16 text-soft-cyan/40" aria-hidden="true"><use href="#${CATEGORIES[data.category] ?? 'i-box'}"/></svg>
+              <svg class="size-16 text-soft-cyan/40" aria-hidden="true"><use href="#${CATEGORIES[data.category] ?? SECTORS[sectorOf(data)]}"/></svg>
             </div>`;
 }
 
@@ -131,38 +141,58 @@ function howToOrder(t) {
 
 export function shopListBody({ t, lang, root, products }) {
   const sorted = sortProducts(products, lang);
-  const groups = [];
-  for (const p of sorted) {
-    const c = p.byLang[lang].data.category ?? '';
-    if (groups.at(-1)?.category !== c) groups.push({ category: c, items: [] });
-    groups.at(-1).items.push(p);
-  }
   const catName = (c) => t.shop.categories[c] ?? c;
-  const anchor = (c) => `c-${String(c).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const slug = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const groupBy = (items, key) => {
+    const out = [];
+    for (const p of items) {
+      const k = key(p.byLang[lang].data);
+      if (out.at(-1)?.key !== k) out.push({ key: k, items: [] });
+      out.at(-1).items.push(p);
+    }
+    return out;
+  };
+  const grid = (items, showCategory) => `<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${items.map((p) => productCard(p, t, lang, root, showCategory)).join('')}
+        </ul>`;
 
-  // Small catalogue: one grid, category shown on each card. Bigger: one section per category.
-  const grouped = groups.length > 1 && sorted.length > GROUP_FROM;
-  const jump =
-    grouped
-      ? `<nav aria-label="${esc(t.shop.jump)}" class="mt-6 flex flex-wrap gap-2">
-          ${groups.map((g) => `<a class="chip no-underline hover:no-underline" href="#${anchor(g.category)}">${esc(catName(g.category))}</a>`).join('\n          ')}
+  // Few products in a sector: one grid with the category on each card. Many: one block per category.
+  const sectorBody = (items, sector) => {
+    const cats = groupBy(items, (d) => d.category ?? '');
+    if (cats.length < 2 || items.length <= GROUP_FROM) return grid(items, true);
+    return cats
+      .map(
+        (c) => `
+        <section aria-labelledby="${sector}-${slug(c.key)}" class="pt-8">
+          <h3 id="${sector}-${slug(c.key)}" class="flex items-center gap-2.5 text-sm tracking-[0.2em] text-soft-cyan">
+            <svg class="size-5" aria-hidden="true"><use href="#${CATEGORIES[c.key] ?? 'i-box'}"/></svg>${esc(catName(c.key))}
+          </h3>
+          ${grid(c.items, false)}
+        </section>`,
+      )
+      .join('');
+  };
+
+  // Sector headings and jump links only when more than one sector has products.
+  const sectors = groupBy(sorted, sectorOf);
+  const many = sectors.length > 1;
+  const jump = many
+    ? `<nav aria-label="${esc(t.shop.jump)}" class="mt-6 flex flex-wrap gap-2">
+          ${sectors.map((g) => `<a class="chip gap-2 no-underline hover:no-underline" href="#${g.key}"><svg class="size-4 text-soft-cyan" aria-hidden="true"><use href="#${SECTORS[g.key]}"/></svg>${esc(t.shop.sectors[g.key])}</a>`).join('\n          ')}
         </nav>`
-      : '';
-
-  const flat = `<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${sorted.map((p) => productCard(p, t, lang, root, true)).join('')}
-      </ul>`;
-  const list = grouped ? groups
-    .map(
-      (g) => `
-      <section id="${anchor(g.category)}" aria-labelledby="${anchor(g.category)}-title" class="scroll-mt-6 pt-10 first:pt-0">
-        <h2 id="${anchor(g.category)}-title" class="flex items-center gap-3 text-h3">
-          <svg class="size-6 text-soft-cyan" aria-hidden="true"><use href="#${CATEGORIES[g.category] ?? 'i-box'}"/></svg>${esc(catName(g.category))}
+    : '';
+  const list = many
+    ? sectors
+        .map(
+          (g) => `
+      <section id="${g.key}" aria-labelledby="${g.key}-title" class="scroll-mt-6 pt-12 first:pt-0">
+        <h2 id="${g.key}-title" class="flex items-center gap-3 border-b border-navy-700 pb-4 text-h2">
+          <svg class="size-7 text-lime" aria-hidden="true"><use href="#${SECTORS[g.key]}"/></svg>${esc(t.shop.sectors[g.key])}
         </h2>
-        <ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${g.items.map((p) => productCard(p, t, lang, root)).join('')}
-        </ul>
+        ${sectorBody(g.items, g.key)}
       </section>`,
-    )
-    .join('') : flat;
+        )
+        .join('')
+    : sectorBody(sorted, sectors[0]?.key ?? 'crops');
 
   return `
     <section class="leaf-pattern pt-12 pb-10 sm:pt-16">
@@ -198,7 +228,7 @@ export function productBody({ t, lang, root, product }) {
           ${photo(data, root, t, 'aspect-[4/3] w-full rounded-card border border-navy-700')}
           <div class="flex flex-col gap-4">
             <p class="flex flex-wrap items-center gap-3" lang="${lang}">
-              <a class="eyebrow" href="${back}#c-${String(data.category ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}">${esc(t.shop.categories[data.category] ?? data.category ?? '')}</a>
+              <span class="eyebrow"><a class="text-soft-cyan hover:no-underline" href="${back}#${sectorOf(data)}">${esc(t.shop.sectors[sectorOf(data)])}</a> · ${esc(t.shop.categories[data.category] ?? data.category ?? '')}</span>
               ${stockBadge(data, t)}
             </p>
             <h1 class="font-sans text-h1 normal-case tracking-normal">${esc(data.name)}</h1>

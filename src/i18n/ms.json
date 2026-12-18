@@ -277,15 +277,23 @@
   },
   "shop": {
     "title": "Kedai",
-    "metaTitle": "Kedai: sensor, pengairan dan alatan ladang | Nusa Subur",
-    "description": "Sensor tanah, kit pengairan, perkhidmatan dron dan alatan ladang daripada Nusa Subur. Pesan melalui WhatsApp dan kami sahkan stok, penghantaran dan bayaran dengan anda.",
-    "lead": "Sensor, kit pengairan dan alatan ladang yang kami guna di ladang perintis kami sendiri. Tekan **Pesan di WhatsApp**: kami sahkan stok, penghantaran dan bayaran dengan anda sebelum sebarang caj.",
-    "jump": "Kategori",
+    "metaTitle": "Kedai: sensor dan peralatan ladang pintar | Nusa Subur",
+    "description": "Sensor, peralatan pintar dan alatan untuk ladang tanaman, ternakan dan perikanan daripada Nusa Subur. Pesan melalui WhatsApp dan kami sahkan stok, penghantaran dan bayaran dengan anda.",
+    "lead": "Sensor, peralatan pintar dan alatan untuk ladang tanaman, ternakan dan perikanan. Tekan **Pesan di WhatsApp**: kami sahkan stok, penghantaran dan bayaran dengan anda sebelum sebarang caj.",
+    "jump": "Sektor",
+    "sectors": {
+      "crops": "Tanaman",
+      "livestock": "Ternakan",
+      "fisheries": "Perikanan"
+    },
     "categories": {
       "Sensors": "Sensor",
       "Irrigation": "Pengairan",
       "Drone services": "Perkhidmatan dron",
+      "Feeding": "Pemberian makanan",
+      "Aeration & water quality": "Pengudaraan & kualiti air",
       "Farm tools": "Alatan ladang",
+      "Starter packages": "Pakej permulaan",
       "Spare parts": "Alat ganti"
     },
     "stock": {
@@ -319,7 +327,7 @@
       }
     ],
     "note": "Harga dalam RM. Penghantaran dan pemasangan disebut harga berasingan.",
-    "empty": "Produk pertama kami akan tiba tidak lama lagi. Hantar mesej WhatsApp untuk bertanya tentang sensor, kit pengairan atau pemetaan dron."
+    "empty": "Produk pertama kami akan tiba tidak lama lagi. Hantar mesej WhatsApp untuk bertanya tentang sensor dan peralatan pintar untuk tanaman, ternakan atau kolam ikan anda."
   },
   "leave": {
     "title": "Buka berita ini?",

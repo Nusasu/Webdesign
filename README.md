@@ -140,7 +140,8 @@ are listed first on the Malay page, English ones first on the English page.
 
 ## Shop (order on WhatsApp)
 
-The shop lists products added in /admin under **Shop products**: name, category,
+The shop lists products added in /admin under **Shop products**: name, sector
+(crops, livestock or fisheries), category,
 price in RM (optional; empty shows "Ask for price"), unit ("per set"), stock
 (in stock, made to order, out of stock), photo, short description,
 specifications and optional longer details. Each product gets its own page.
@@ -153,11 +154,14 @@ specifications and optional longer details. Each product gets its own page.
   recipient until the number is added in `whatsapp()` in `scripts/site/layout.mjs`.
 - The **Shop** menu link only appears once at least one product is published.
   Until then `/kedai/` shows a short "coming soon, WhatsApp us" note.
-- Up to 6 products show in one grid with the category on each card; with more,
-  the page splits into one section per category with jump links.
+- Products are grouped by sector (Tanaman, Ternakan, Perikanan) with jump links.
+  A sector only appears once it has a published product; with a single sector
+  there are no sector headings. Inside a sector, up to 6 products share one grid
+  with the category on each card; with more, they split by category.
 - Product pages include schema.org Product data (name, price in MYR, stock) so
   search engines can show the price.
-- The three products in `src/content/products/` are hidden examples
+- The five products in `src/content/products/` are hidden examples (one per
+  sector at least)
   (`draft: true`, marked PLACEHOLDER). See them with `INCLUDE_DRAFTS=1 npm run dev`.
 
 ## Editing content (CMS)

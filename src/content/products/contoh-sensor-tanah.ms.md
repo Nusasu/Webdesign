@@ -1,5 +1,6 @@
 ---
 name: Sensor kelembapan tanah, 3 kedalaman (CONTOH)
+sector: crops
 category: Sensors
 price: 450
 unit: seunit

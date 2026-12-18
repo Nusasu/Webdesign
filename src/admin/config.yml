@@ -169,20 +169,31 @@ collections:
     editor: { preview: false }  # full-width form, easier on a phone
     slug: '{{slug}}'
     identifier_field: name
-    summary: '{{name}} · {{category}} · RM {{price}}'
+    summary: '{{name}} · {{sector}} · {{category}} · RM {{price}}'
     sortable_fields: [name, price, featured]
     view_groups:
+      - { label: Sector, field: sector }
       - { label: Category, field: category }
     view_filters:
       - { label: Hidden, field: draft, pattern: true }
     fields:
       - { label: Product name, name: name, i18n: true, widget: string, hint: 'For example: Soil moisture sensor, 3 depths' }
+      - label: Sector
+        name: sector
+        i18n: duplicate
+        widget: select
+        default: crops
+        hint: 'The shop groups products by sector. A sector only shows once it has a published product.'
+        options:
+          - { label: Crops (Tanaman), value: crops }
+          - { label: Livestock (Ternakan), value: livestock }
+          - { label: Fisheries (Perikanan), value: fisheries }
       - label: Category
         name: category
         i18n: duplicate
         widget: select
         default: Sensors
-        options: [Sensors, Irrigation, Drone services, Farm tools, Spare parts]
+        options: [Sensors, Irrigation, Drone services, Feeding, Aeration & water quality, Farm tools, Starter packages, Spare parts]
       - { label: Price (RM), name: price, i18n: duplicate, widget: number, value_type: float, min: 0, required: false, hint: 'Numbers only, for example 450 or 1250.50. Leave empty to show "Ask for price".' }
       - { label: Price is for, name: unit, i18n: true, widget: string, required: false, hint: 'Optional, shown after the price. For example: per set, per hectare, per unit' }
       - label: Stock
@@ -539,6 +550,14 @@ collections:
               - { label: 'Description', name: 'description', widget: text }
               - { label: 'Intro text', name: 'lead', widget: text }
               - { label: 'Jump', name: 'jump', widget: string }
+              - label: 'Sectors'
+                name: 'sectors'
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 'Crops', name: 'crops', widget: string }
+                  - { label: 'Livestock', name: 'livestock', widget: string }
+                  - { label: 'Fisheries', name: 'fisheries', widget: string }
               - label: 'Categories'
                 name: 'categories'
                 widget: object
@@ -547,7 +566,10 @@ collections:
                   - { label: 'Sensors', name: 'Sensors', widget: string }
                   - { label: 'Irrigation', name: 'Irrigation', widget: string }
                   - { label: 'Drone services', name: 'Drone services', widget: string }
+                  - { label: 'Feeding', name: 'Feeding', widget: string }
+                  - { label: 'Aeration & water quality', name: 'Aeration & water quality', widget: string }
                   - { label: 'Farm tools', name: 'Farm tools', widget: string }
+                  - { label: 'Starter packages', name: 'Starter packages', widget: string }
                   - { label: 'Spare parts', name: 'Spare parts', widget: string }
               - label: 'Stock'
                 name: 'stock'
@@ -940,6 +962,14 @@ collections:
               - { label: 'Description', name: 'description', widget: text }
               - { label: 'Intro text', name: 'lead', widget: text }
               - { label: 'Jump', name: 'jump', widget: string }
+              - label: 'Sectors'
+                name: 'sectors'
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: 'Crops', name: 'crops', widget: string }
+                  - { label: 'Livestock', name: 'livestock', widget: string }
+                  - { label: 'Fisheries', name: 'fisheries', widget: string }
               - label: 'Categories'
                 name: 'categories'
                 widget: object
@@ -948,7 +978,10 @@ collections:
                   - { label: 'Sensors', name: 'Sensors', widget: string }
                   - { label: 'Irrigation', name: 'Irrigation', widget: string }
                   - { label: 'Drone services', name: 'Drone services', widget: string }
+                  - { label: 'Feeding', name: 'Feeding', widget: string }
+                  - { label: 'Aeration & water quality', name: 'Aeration & water quality', widget: string }
                   - { label: 'Farm tools', name: 'Farm tools', widget: string }
+                  - { label: 'Starter packages', name: 'Starter packages', widget: string }
                   - { label: 'Spare parts', name: 'Spare parts', widget: string }
               - label: 'Stock'
                 name: 'stock'

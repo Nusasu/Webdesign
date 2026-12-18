@@ -1,5 +1,6 @@
 ---
 name: Kit pengairan titis automatik, 1 ekar (CONTOH)
+sector: crops
 category: Irrigation
 price: 1200
 unit: sekit
