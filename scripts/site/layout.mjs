@@ -17,6 +17,9 @@ export const ICONS = `<svg width="0" height="0" class="absolute" aria-hidden="tr
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>`;
 
+// Changes on every deploy so phones fetch the new CSS instead of a cached copy.
+const ASSET_VERSION = (process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 8);
+
 // TODO: add the WhatsApp number once it can be published, e.g. https://wa.me/60123456789?text=...
 export const whatsapp = (message) => `https://wa.me/?text=${encodeURIComponent(message)}`;
 
@@ -28,17 +31,16 @@ export const whatsapp = (message) => `https://wa.me/?text=${encodeURIComponent(m
 function leaveDialog(t) {
   return `
   <dialog id="leave" class="leave-dialog" aria-labelledby="leave-title" aria-describedby="leave-text">
-    <form method="dialog" class="card bg-navy-900 p-6 sm:p-8">
-      <span class="grid size-12 place-items-center rounded-xl border border-navy-700 bg-navy-950 text-soft-cyan"><svg class="size-6" aria-hidden="true"><use href="#i-external"/></svg></span>
-      <h2 id="leave-title" class="mt-5 text-h3">${esc(t.leave.title)}</h2>
-      <p id="leave-text" class="mt-3">${fill(t.leave.text, { source: '\u0000' }).replace('\u0000', '<strong data-leave-source></strong>')}</p>
-      <label class="mt-5 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-mist">
-        <input type="checkbox" name="remember" class="size-5 accent-green">${esc(t.leave.remember)}
-      </label>
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
-        <button value="go" class="btn-primary flex-1 px-4 tracking-[0.18em]" autofocus>${esc(t.leave.continue)}</button>
-        <button value="stay" class="btn-secondary flex-1 px-4 tracking-[0.18em]">${esc(t.leave.stay)}</button>
+    <form method="dialog" class="rounded-card border border-navy-700 bg-navy-900 p-5 shadow-card">
+      <h2 id="leave-title" class="text-sm tracking-[0.2em]">${esc(t.leave.title)}</h2>
+      <p id="leave-text" class="mt-2 text-mist">${fill(t.leave.text, { source: '\u0000' }).replace('\u0000', '<strong data-leave-source class="text-white"></strong>')}</p>
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <button value="stay" class="btn-secondary min-h-11 px-2 text-[0.65rem] tracking-[0.15em]">${esc(t.leave.stay)}</button>
+        <button value="go" class="btn-primary min-h-11 px-2 text-[0.65rem] tracking-[0.15em]" autofocus>${esc(t.leave.continue)}</button>
       </div>
+      <label class="mt-3 flex min-h-10 cursor-pointer items-center justify-center gap-2 text-xs text-mist">
+        <input type="checkbox" name="remember" class="size-4 accent-green">${esc(t.leave.remember)}
+      </label>
     </form>
   </dialog>
   <script>
@@ -148,7 +150,7 @@ export function layout(page) {
   <link rel="preload" href="${root}assets/fonts/michroma-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}assets/fonts/michroma-lambda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${root}styles/main.css">
+  <link rel="stylesheet" href="${root}styles/main.css?v=${ASSET_VERSION}">
 </head>
 <body class="flex min-h-dvh flex-col pb-20 lg:pb-0">
   <a class="skip-link" href="#main">${esc(t.a11y.skip)}</a>
