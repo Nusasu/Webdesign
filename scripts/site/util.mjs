@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 export const site = readJson('src/data/site.json');
+/** Official social media links, edited in /admin > Social media. */
+export const social = readJson('src/data/social.json');
 export const strings = Object.fromEntries(site.languages.map((l) => [l, readJson(`src/i18n/${l}.json`)]));
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };

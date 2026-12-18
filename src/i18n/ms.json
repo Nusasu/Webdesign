@@ -237,10 +237,12 @@
     "title": "Lihat di *ladang* anda",
     "lead": "Beritahu kami saiz ladang anda. Kami sediakan demo berdasarkan keadaan ladang anda sendiri, dan datang melawat jika anda berhampiran.",
     "locationHint": "Bandar atau daerah",
-    "whatsappText": "Hai Nusa Subur, berminat untuk mengetahui lebih lanjut tentang produk anda."
+    "whatsappText": "Hai Nusa Subur, berminat untuk mengetahui lebih lanjut tentang produk anda.",
+    "followText": "Belum bersedia untuk berbual? Ikuti kami untuk tip ladang dan berita terkini."
   },
   "footer": {
-    "tagline": "Agroteknologi Tepat"
+    "tagline": "Agroteknologi Tepat",
+    "follow": "Ikuti kami"
   },
   "actionBar": {
     "whatsapp": "WhatsApp",
@@ -356,6 +358,8 @@
     "menu": "Menu",
     "language": "Bahasa",
     "opensNewTab": "dibuka dalam tab baharu",
-    "toTop": "Kembali ke atas"
+    "toTop": "Kembali ke atas",
+    "social": "Media sosial",
+    "socialLink": "Nusa Subur di {platform}"
   }
 }
