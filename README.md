@@ -115,10 +115,10 @@ should get a read-through by a native speaker.
 ## World agri news (automatic)
 
 The news page fills itself from the RSS feeds in `src/data/news-feeds.json`
-(AgFunderNews, Phys.org agriculture, and Google News searches for agritech in
+(Phys.org agriculture, AgFunderNews, and Google News searches for agritech in
 English and *pertanian* in Malay). Feeds are read at build time, and the deploy
 workflow rebuilds every 6 hours. Only the headline, date, publisher and a short
-extract are shown; each story opens on the publisher's site. Malay headlines
+extract are shown. Tapping a story first shows a short BM/EN popup ("You're leaving Nusa Subur", Continue reading / Stay on Nusa Subur), then opens the publisher's site in a new tab so Nusa Subur stays open. Visitors can tick "Don't ask again during this visit". Without JavaScript, links simply open in a new tab. Malay headlines
 are listed first on the Malay page, English ones first on the English page.
 
 - A feed that fails is skipped. If all fail, the last good list (kept in the

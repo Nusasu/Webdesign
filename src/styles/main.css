@@ -259,3 +259,9 @@
   & > summary::-webkit-details-marker { display: none; }
   &[open] > summary { @apply border-soft-cyan text-white; }
 }
+
+/* "You're leaving" confirmation before a news link opens in a new tab */
+@utility leave-dialog {
+  @apply m-auto w-[calc(100%-2.5rem)] max-w-md bg-transparent p-0 text-mist;
+  &::backdrop { background: rgb(1 12 30 / 0.75); backdrop-filter: blur(4px); }
+}

@@ -202,6 +202,13 @@
     "otherLang": "This note is only available in Bahasa Melayu.",
     "empty": "Our first note is coming soon. Follow along here to see what the team is up to."
   },
+  "leave": {
+    "title": "You're leaving Nusa Subur",
+    "text": "This story is published by {source} and will open in a new tab. Nusa Subur stays open in this tab, so you can come back any time.",
+    "continue": "Continue reading",
+    "stay": "Stay on Nusa Subur",
+    "remember": "Don't ask again during this visit"
+  },
   "tags": {
     "Field visit": "Field visit",
     "Product": "Product",

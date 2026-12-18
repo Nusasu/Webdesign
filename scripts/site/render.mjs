@@ -9,7 +9,7 @@ import { layout } from './layout.mjs';
 import { homeBody } from './pages/home.mjs';
 import { newsBody } from './pages/news.mjs';
 import { noteBody, noteDescription, notesListBody } from './pages/notes.mjs';
-import { rootFrom, route, site, strings } from './util.mjs';
+import { rootFrom, route, safeUrl, site, strings } from './util.mjs';
 
 const DIST = 'dist';
 
@@ -34,7 +34,7 @@ export async function renderPages({ fetchNews = true } = {}) {
     const rank = (item) => (item.lang === lang ? 0 : 1);
     const feedForLang = { ...feed, items: [...feed.items].sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date)) };
     const homeNews = [
-      ...picks.map((p) => ({ title: p.byLang[lang].data.title, url: p.byLang[lang].data.source_url, source: p.byLang[lang].data.source_name, date: p.date, lang: p.byLang[lang].lang })),
+      ...picks.filter((p) => safeUrl(p.byLang[lang].data.source_url)).map((p) => ({ title: p.byLang[lang].data.title, url: safeUrl(p.byLang[lang].data.source_url), source: p.byLang[lang].data.source_name, date: p.date, lang: p.byLang[lang].lang })),
       ...feedForLang.items,
     ];
     const featured = testimonials

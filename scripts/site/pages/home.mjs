@@ -47,7 +47,7 @@ function updatesSection(t, lang, root, news, notes) {
           (n) => `
             <li class="py-4">
               <p class="text-xs uppercase tracking-widest text-soft-cyan">${esc(n.source)} · <time datetime="${isoDate(n.date)}">${formatDate(n.date, lang)}</time></p>
-              <a class="mt-1 block text-white hover:text-lime" href="${esc(n.url)}" target="_blank" rel="noopener" lang="${n.lang}">${esc(n.title)}<span class="sr-only"> (${esc(t.a11y.opensNewTab)})</span></a>
+              <a class="mt-1 block text-white hover:text-lime" href="${esc(n.url)}" target="_blank" rel="noopener" data-leave="${esc(n.source)}" lang="${n.lang}">${esc(n.title)}<span class="sr-only"> (${esc(t.a11y.opensNewTab)})</span></a>
             </li>`,
         )
         .join('')}
