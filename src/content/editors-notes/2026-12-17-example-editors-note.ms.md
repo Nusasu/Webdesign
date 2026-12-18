@@ -13,7 +13,7 @@ Assalamualaikum dan salam sejahtera semua.
 
 Ruangan ini ialah diari saya: catatan harian, mingguan dan bulanan tentang perjalanan membina Nusa Subur.
 
-Hari ini Jumaat 18/12, kebanyakan waktu saya dihabiskan untuk merombak dan menambah baik laman web Nusa Subur. Saya mahu web ini benar-benar mesra pengguna, mudah difahami, mudah dicari dan berguna kepada sesiapa sahaja yang melawat.
+Hari ini Jumaat 18 Dec, kebanyakan waktu saya dihabiskan untuk merombak dan menambah baik laman web Nusa Subur. Saya mahu web ini benar-benar mesra pengguna, mudah difahami, mudah dicari dan berguna kepada sesiapa sahaja yang melawat.
 
 Kenapa Nusa Subur? Saya sendiri seorang penternak dan petani. Saya tahu betapa sukarnya mencari dan menyusun data yang ada dalam bidang ini, maklumatnya berselerak dan sukar dipetakan. Dari situlah idea Nusa Subur bermula. Ia lahir daripada keinginan untuk menyelesaikan masalah yang saya sendiri hadapi di lapangan, juga daripada semangat seorang anak muda yang mahu membantu rakan-rakan seindustri.
 
