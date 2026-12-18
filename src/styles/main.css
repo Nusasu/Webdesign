@@ -262,6 +262,7 @@
 
 /* "You're leaving" confirmation before a news link opens in a new tab */
 @utility leave-dialog {
-  @apply m-auto w-[calc(100%-2.5rem)] max-w-md bg-transparent p-0 text-mist;
+  @apply m-auto w-[calc(100%-3rem)] max-w-sm bg-transparent p-0 text-mist;
+  inset: 0; /* keep it centred on every browser */
   &::backdrop { background: rgb(1 12 30 / 0.75); backdrop-filter: blur(4px); }
 }

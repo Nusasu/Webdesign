@@ -203,11 +203,11 @@
     "empty": "Catatan pertama kami akan datang tidak lama lagi. Ikuti di sini untuk melihat apa yang pasukan kami sedang usahakan."
   },
   "leave": {
-    "title": "Anda akan meninggalkan Nusa Subur",
-    "text": "Berita ini diterbitkan oleh {source} dan akan dibuka dalam tab baharu. Nusa Subur kekal terbuka di tab ini, jadi anda boleh kembali bila-bila masa.",
-    "continue": "Teruskan membaca",
-    "stay": "Kekal di Nusa Subur",
-    "remember": "Jangan tanya lagi sepanjang lawatan ini"
+    "title": "Buka berita ini?",
+    "text": "Berita dari {source} akan dibuka dalam tab baharu.",
+    "continue": "Teruskan",
+    "stay": "Kekal di sini",
+    "remember": "Jangan tanya lagi"
   },
   "tags": {
     "Field visit": "Lawatan ladang",
