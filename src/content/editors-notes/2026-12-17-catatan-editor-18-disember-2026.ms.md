@@ -2,7 +2,7 @@
 title: Catatan Editor — 18 Disember 2026
 date: 2026-12-18
 author: Arslan
-cover: /assets/uploads/hidayat_profil-segiempat_1080.jpg
+cover: /assets/uploads/hidayat_banner-web_1920x1080.jpg
 cover_alt: Saya dan Glad, anak kambing saya.
 tags:
   - Milestone
