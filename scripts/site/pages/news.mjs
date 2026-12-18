@@ -34,6 +34,9 @@ function feedItem(item, t, lang) {
         </li>`;
 }
 
+/** Headlines shown before the "see more" button. */
+const FIRST = 10;
+
 export function newsBody({ t, lang, root, picks, feed }) {
   const items = feed.items;
   const empty = !picks.length && !items.length;
@@ -49,7 +52,12 @@ export function newsBody({ t, lang, root, picks, feed }) {
     <section class="pb-16">
       <div class="container-page max-w-3xl">
         ${picks.length ? `<ul class="space-y-5">${picks.map((p) => pickCard(p, t, lang, root)).join('')}\n        </ul>` : ''}
-        ${items.length ? `<ul class="${picks.length ? 'mt-8 ' : ''}divide-y divide-navy-700 border-y border-navy-700">${items.map((i) => feedItem(i, t, lang)).join('')}\n        </ul>` : ''}
+        ${items.length ? `<ul class="${picks.length ? 'mt-8 ' : ''}divide-y divide-navy-700 border-y border-navy-700">${items.slice(0, FIRST).map((i) => feedItem(i, t, lang)).join('')}\n        </ul>` : ''}
+        ${items.length > FIRST ? `<!-- The rest stay folded until the visitor asks for them (works without JavaScript). -->
+        <details class="more-news">
+          <summary class="btn-secondary mt-6 w-full cursor-pointer text-center tracking-[0.2em] sm:w-auto">${esc(fill(t.news.more, { count: items.length - FIRST }))}</summary>
+          <ul class="divide-y divide-navy-700 border-b border-navy-700">${items.slice(FIRST).map((i) => feedItem(i, t, lang)).join('')}\n          </ul>
+        </details>` : ''}
         ${empty ? `<p class="card border-dashed bg-navy-950">${esc(t.news.empty)}</p>` : ''}
         <p class="mt-8 text-xs text-mist/80">${esc(t.news.disclaimer)}</p>
       </div>

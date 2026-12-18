@@ -458,6 +458,7 @@ collections:
                   - { label: 'En', name: 'en', widget: string }
                   - { label: 'Ms', name: 'ms', widget: string }
               - { label: 'Updated', name: 'updated', widget: string, hint: 'Keep the {curly} words as they are: they are filled in automatically.' }
+              - { label: 'More', name: 'more', widget: string, hint: 'Keep the {curly} words as they are: they are filled in automatically.' }
               - { label: 'Empty', name: 'empty', widget: string }
           - label: 'Editor''s Note pages'
             name: 'notes'
@@ -804,6 +805,7 @@ collections:
                   - { label: 'En', name: 'en', widget: string }
                   - { label: 'Ms', name: 'ms', widget: string }
               - { label: 'Updated', name: 'updated', widget: string, hint: 'Keep the {curly} words as they are: they are filled in automatically.' }
+              - { label: 'More', name: 'more', widget: string, hint: 'Keep the {curly} words as they are: they are filled in automatically.' }
               - { label: 'Empty', name: 'empty', widget: string }
           - label: 'Editor''s Note pages'
             name: 'notes'

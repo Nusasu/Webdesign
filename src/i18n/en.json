@@ -189,6 +189,7 @@
     "readAt": "Read at {source}",
     "inLang": { "en": "In English", "ms": "In Malay" },
     "updated": "Updated {date}",
+    "more": "See more news ({count})",
     "empty": "No news to show right now. Check back soon."
   },
   "notes": {
