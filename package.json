@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs && tailwindcss -i src/styles/main.css -o dist/styles/main.css --minify",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "cms:site-text": "python3 scripts/cms-site-text.py"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

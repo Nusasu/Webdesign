@@ -1,7 +1,7 @@
 // Home page. All copy comes from src/i18n/<lang>.json.
 import { assetPath } from '../content.mjs';
 import { whatsapp } from '../layout.mjs';
-import { clip, esc, formatDate, isoDate, plainText, route } from '../util.mjs';
+import { clip, esc, formatDate, isoDate, plainText, rich, route } from '../util.mjs';
 
 const check = (cls = 'mt-0.5 size-4 shrink-0 text-green') => `<svg class="${cls}" aria-hidden="true"><use href="#i-check"/></svg>`;
 
@@ -103,7 +103,7 @@ export function homeBody({ t, lang, root, testimonials, news, notes }) {
       <div class="container-page grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
-          <h1 class="mt-4 text-display">${t.hero.title}</h1>
+          <h1 class="mt-4 text-display">${rich(t.hero.title)}</h1>
           <p class="mt-6 max-w-xl text-lg sm:text-xl">${esc(t.hero.lead)}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a class="btn-primary" href="#contact">${esc(t.nav.demo)}</a>
@@ -205,7 +205,7 @@ export function homeBody({ t, lang, root, testimonials, news, notes }) {
           <h2 id="dash-title" class="mt-3 text-h2">${esc(t.app.title)}</h2>
           <p class="mt-4">${esc(t.app.lead)}</p>
           <ul class="mt-6 space-y-4">
-            ${t.app.points.map((p) => `<li class="flex gap-3">${check('mt-1 size-5 shrink-0 text-lime')}<span>${p}</span></li>`).join('\n            ')}
+            ${t.app.points.map((p) => `<li class="flex gap-3">${check('mt-1 size-5 shrink-0 text-lime')}<span>${rich(p)}</span></li>`).join('\n            ')}
           </ul>
         </div>
 
@@ -314,7 +314,7 @@ ${updatesSection(t, lang, root, news, notes)}
       <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <p class="eyebrow">${esc(t.contact.eyebrow)}</p>
-          <h2 id="contact-title" class="mt-3 text-h1">${t.contact.title}</h2>
+          <h2 id="contact-title" class="mt-3 text-h1">${rich(t.contact.title)}</h2>
           <p class="mt-4 max-w-md">${esc(t.contact.lead)}</p>
           <div class="mt-8 card max-w-md bg-navy-950">
             <p class="text-white">${esc(t.contact.chatTitle)}</p>

@@ -10,6 +10,16 @@ const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '
 /** Escape text for use in HTML text or attribute values. */
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ENTITIES[c]);
 
+/**
+ * Site text from the CMS is plain text with two marks:
+ *   **words**  shown highlighted (white)
+ *   *word*     every A in the word gets the brand gradient (the Λ signature, for headlines)
+ */
+export const rich = (text) =>
+  esc(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, (_, word) => word.replace(/[aA]/g, (a) => `<span class="lambda">${a}</span>`));
+
 /** Fill {name} slots in a translated string. Values are escaped. */
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => esc(values[k] ?? ''));
 
