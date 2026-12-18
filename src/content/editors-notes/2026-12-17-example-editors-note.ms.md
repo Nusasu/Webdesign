@@ -1,11 +1,24 @@
 ---
-title: "Contoh: Catatan Editor pertama"
+title: Catatan Editor
 date: 2026-12-17
 author: Arslan
-excerpt: PLACEHOLDER. Satu atau dua ayat yang dipaparkan pada kad dan pratonton pautan.
-tags: [Milestone]
+excerpt: Menyelesaikan Web Nusa Subur.
+tags:
+  - Milestone
 draft: true
 ---
 
-PLACEHOLDER. Tulis catatan diari anda di sini: ke mana anda pergi, siapa yang
-anda jumpa, apa yang pasukan bina minggu ini. Gambar boleh ditambah dari editor.
+
+Assalamualaikum dan salam sejahtera semua.
+
+Ruangan ini ialah diari saya: catatan harian, mingguan dan bulanan tentang perjalanan membina Nusa Subur.
+
+Hari ini Jumaat 18/12, kebanyakan waktu saya dihabiskan untuk merombak dan menambah baik laman web Nusa Subur. Saya mahu web ini benar-benar mesra pengguna, mudah difahami, mudah dicari dan berguna kepada sesiapa sahaja yang melawat.
+
+Kenapa Nusa Subur? Saya sendiri seorang penternak dan petani. Saya tahu betapa sukarnya mencari dan menyusun data yang ada dalam bidang ini, maklumatnya berselerak dan sukar dipetakan. Dari situlah idea Nusa Subur bermula. Ia lahir daripada keinginan untuk menyelesaikan masalah yang saya sendiri hadapi di lapangan, juga daripada semangat seorang anak muda yang mahu membantu rakan-rakan seindustri.
+
+Matlamat saya hanya satu: menyumbang kepada industri agromakanan negara, sedikit demi sedikit.
+
+Terima kasih kerana hadir membaca. Jumpa di catatan saya seterusnya.
+
+— Arslan
