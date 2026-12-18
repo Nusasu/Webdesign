@@ -1,6 +1,6 @@
 // Home page. All copy comes from src/i18n/<lang>.json.
 import { assetPath } from '../content.mjs';
-import { whatsapp } from '../layout.mjs';
+import { socialLinks, whatsapp } from '../layout.mjs';
 import { clip, esc, formatDate, isoDate, plainText, rich, route } from '../util.mjs';
 
 const check = (cls = 'mt-0.5 size-4 shrink-0 text-green') => `<svg class="${cls}" aria-hidden="true"><use href="#i-check"/></svg>`;
@@ -97,6 +97,7 @@ function updatesSection(t, lang, root, news, notes) {
 
 export function homeBody({ t, lang, root, testimonials, news, notes }) {
   const sc = t.app.screen;
+  const follow = socialLinks(t);
   return `
     <!-- 1. HERO -->
     <section id="hero" class="leaf-pattern overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20">
@@ -322,6 +323,10 @@ ${updatesSection(t, lang, root, news, notes)}
             <a class="btn-secondary mt-4 w-full sm:w-auto" href="${whatsapp(t.contact.whatsappText)}">
               <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-chat"/></svg>${esc(t.hero.whatsapp)}
             </a>
+            ${follow ? `<div class="mt-6 border-t border-navy-700 pt-5">
+              <p class="mb-3 text-sm">${esc(t.contact.followText)}</p>
+              ${follow}
+            </div>` : ''}
           </div>
         </div>
 

@@ -285,6 +285,11 @@
   &[open] > summary { display: none; }
 }
 
+/* Round social media follow button (footer and demo section). 44px tap target. */
+@utility social-link {
+  @apply grid size-11 place-items-center rounded-full border border-navy-700 text-mist transition-colors hover:border-green hover:text-green focus-visible:border-green focus-visible:text-green;
+}
+
 /* Back-to-top button: bottom right, above the phone action bar. */
 @utility to-top {
   position: fixed;

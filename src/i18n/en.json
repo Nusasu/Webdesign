@@ -15,7 +15,9 @@
     "menu": "Menu",
     "language": "Language",
     "opensNewTab": "opens in a new tab",
-    "toTop": "Back to top"
+    "toTop": "Back to top",
+    "social": "Social media",
+    "socialLink": "Nusa Subur on {platform}"
   },
   "nav": {
     "solutions": "Solutions",
@@ -159,6 +161,7 @@
     "chatTitle": "Prefer to chat?",
     "chatText": "Send us a message on WhatsApp. We usually reply within one working day.",
     "whatsappText": "Hi Nusa Subur, I'd like a demo.",
+    "followText": "Not ready to chat yet? Follow us for farm tips and updates.",
     "name": "Your name",
     "phone": "WhatsApp or phone",
     "location": "Farm location",
@@ -173,7 +176,8 @@
     "privacy": "We only use your details to arrange the demo."
   },
   "footer": {
-    "tagline": "Precision agrotech"
+    "tagline": "Precision agrotech",
+    "follow": "Follow us"
   },
   "actionBar": {
     "whatsapp": "WhatsApp",
