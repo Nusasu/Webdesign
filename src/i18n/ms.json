@@ -29,7 +29,7 @@
   },
   "hero": {
     "eyebrow": "Agroteknologi persis",
-    "title": "Bertani lebih bij<span class=\"lambda\">a</span>k dengan d<span class=\"lambda\">a</span>t<span class=\"lambda\">a</span>",
+    "title": "Bertani lebih *bijak* dengan *data*",
     "lead": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform. Ketahui keperluan setiap blok ladang anda, dan bertindak sebelum tanaman menunjukkan tanda tekanan.",
     "whatsapp": "WhatsApp kami",
     "whatsappText": "Hai Nusa Subur, saya ingin tahu lebih lanjut tentang sensor ladang anda.",
@@ -92,9 +92,9 @@
     "title": "Seluruh ladang anda dalam satu skrin",
     "lead": "Buka aplikasi di celah-celah kerja dan lihat, dalam beberapa saat, blok mana yang perlu perhatian hari ini.",
     "points": [
-      "<strong>Peta kesihatan blok</strong> daripada penerbangan dron terkini, diwarnakan mengikut kesuburan tanaman.",
-      "<strong>Trend kelembapan tanah</strong> berbanding julat sasaran anda, blok demi blok.",
-      "<strong>Air digunakan</strong> musim ini berbanding musim lepas."
+      "**Peta kesihatan blok** daripada penerbangan dron terkini, diwarnakan mengikut kesuburan tanaman.",
+      "**Trend kelembapan tanah** berbanding julat sasaran anda, blok demi blok.",
+      "**Air digunakan** musim ini berbanding musim lepas."
     ],
     "screen": {
       "label": "Contoh skrin aplikasi: peta kesihatan 24 blok dan carta kelembapan tanah tujuh hari untuk Blok C.",
@@ -152,7 +152,7 @@
   },
   "contact": {
     "eyebrow": "Dapatkan demo",
-    "title": "Lihat di l<span class=\"lambda\">a</span>d<span class=\"lambda\">a</span>ng anda",
+    "title": "Lihat di *ladang* anda",
     "lead": "Beritahu kami tanaman dan saiz ladang anda. Kami sediakan demo berdasarkan keadaan ladang anda sendiri, dan datang melawat jika anda berdekatan.",
     "chatTitle": "Lebih suka berbual?",
     "chatText": "Hantar mesej kepada kami di WhatsApp. Kami biasanya membalas dalam satu hari bekerja.",

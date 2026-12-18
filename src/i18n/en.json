@@ -29,7 +29,7 @@
   },
   "hero": {
     "eyebrow": "Precision agrotech",
-    "title": "Growing sm<span class=\"lambda\">a</span>rter with d<span class=\"lambda\">a</span>t<span class=\"lambda\">a</span>",
+    "title": "Growing *smarter* with *data*",
     "lead": "Soil sensors, drone mapping and automated irrigation in one platform. Know what every block of your farm needs, and act before the crop shows stress.",
     "whatsapp": "WhatsApp us",
     "whatsappText": "Hi Nusa Subur, I'd like to know more about your farm sensors.",
@@ -92,9 +92,9 @@
     "title": "Your whole farm on one screen",
     "lead": "Open the app between tasks and see, in seconds, which blocks need attention today.",
     "points": [
-      "<strong>Block health map</strong> from the latest drone flight, coloured by crop vigour.",
-      "<strong>Soil moisture trend</strong> against your target band, block by block.",
-      "<strong>Water used</strong> this season compared with the last one."
+      "**Block health map** from the latest drone flight, coloured by crop vigour.",
+      "**Soil moisture trend** against your target band, block by block.",
+      "**Water used** this season compared with the last one."
     ],
     "screen": {
       "label": "Sample app screen: block health map of 24 blocks and a seven-day soil moisture chart for Block C.",
@@ -152,7 +152,7 @@
   },
   "contact": {
     "eyebrow": "Get a demo",
-    "title": "See it on your f<span class=\"lambda\">a</span>rm",
+    "title": "See it on your *farm*",
     "lead": "Tell us your crop and farm size. We'll set up a walkthrough using your own field conditions, and visit if you're nearby.",
     "chatTitle": "Prefer to chat?",
     "chatText": "Send us a message on WhatsApp. We usually reply within one working day.",

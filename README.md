@@ -108,7 +108,12 @@ same page in the other language.
 | One note | `/catatan-editor/<slug>/` | `/en/editors-note/<slug>/` |
 
 All fixed copy is in `src/i18n/ms.json` and `src/i18n/en.json` (same keys in
-both). Pages are generated from the templates in `scripts/site/pages/`; there is
+both). It can be edited in /admin under **Site text** (one entry per language),
+or directly in the files. The wording is plain text with two marks: `*word*`
+colours the A letters of that word with the brand gradient (headlines), and
+`**words**` highlights them in white. Words in `{curly}` brackets are filled in
+automatically. If you add or remove a key in the JSON files, run
+`npm run cms:site-text` to update the Site text form in `src/admin/config.yml`. Pages are generated from the templates in `scripts/site/pages/`; there is
 no hand-written `index.html` any more. The Malay copy was written by Claude and
 should get a read-through by a native speaker.
 
