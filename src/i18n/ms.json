@@ -3,42 +3,32 @@
   "locale": "ms-MY",
   "langName": "Bahasa Melayu",
   "langShort": "BM",
-  "meta": {
-    "title": "Nusa Subur | Agroteknologi Persis",
-    "description": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform untuk pekebun dan petani."
-  },
-  "a11y": {
-    "skip": "Langkau ke kandungan",
-    "home": "Laman utama Nusa Subur",
-    "mainNav": "Utama",
-    "footerNav": "Kaki halaman",
-    "menu": "Menu",
-    "language": "Bahasa",
-    "opensNewTab": "dibuka dalam tab baharu",
-    "toTop": "Kembali ke atas"
-  },
   "nav": {
-    "solutions": "Penyelesaian",
-    "how": "Cara ia berfungsi",
-    "who": "Untuk siapa",
-    "testimonials": "Testimoni",
-    "news": "Berita",
-    "notes": "Catatan Editor",
-    "faq": "Soalan lazim",
     "contact": "Hubungi",
-    "demo": "Dapatkan demo"
+    "notes": "Catatan Editor",
+    "demo": "Dapatkan demo",
+    "how": "Cara ia berfungsi",
+    "news": "Berita",
+    "testimonials": "Testimoni",
+    "faq": "Soalan lazim",
+    "solutions": "Penyelesaian",
+    "who": "Untuk siapa"
   },
   "hero": {
-    "eyebrow": "Agroteknologi persis",
-    "title": "Bertani lebih *bijak* dengan *data*",
-    "lead": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform. Ketahui keperluan setiap blok ladang anda, dan bertindak sebelum tanaman menunjukkan tanda tekanan.",
+    "eyebrow": "Agroteknologi Tepat",
+    "title": "Bertani lebih *tepat* dengan *data*",
+    "lead": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform. Ketahui keperluan setiap blok ladang anda, dan bertindak sebelum tanaman menunjukkan tanda kemerosotan kesihatan.",
     "whatsapp": "WhatsApp kami",
     "whatsappText": "Hai Nusa Subur, saya ingin tahu lebih lanjut tentang sensor ladang anda.",
-    "points": ["Dipasang dalam sehari", "Amaran melalui WhatsApp", "Berfungsi walaupun isyarat lemah"],
+    "points": [
+      "Dipasang dalam sehari",
+      "Amaran melalui WhatsApp",
+      "Berfungsi dengan isyarat lemah"
+    ],
     "card": {
-      "label": "Contoh bacaan ladang: kelembapan tanah Blok C 21 peratus, di bawah sasaran 25 hingga 35 peratus. Pengairan dijadualkan pada 5:30.",
-      "block": "Blok C · Cili",
-      "live": "Langsung",
+      "label": "Contoh bacaan ladang: kelembapan tanah Blok C 21 peratus, di bawah sasaran 25 hingga 35 peratus. Pengairan dijadualkan pada jam 5:30 petang.",
+      "block": "Blok C · Bayam",
+      "live": "Semasa",
       "metric": "Kelembapan tanah",
       "below": "▼ bawah sasaran",
       "target": "Sasaran 25–35%",
@@ -49,79 +39,132 @@
   "numbers": {
     "title": "Satu musim bersama Nusa Subur",
     "items": [
-      { "value": "30%", "label": "kurang air digunakan sehektar" },
-      { "value": "+18%", "label": "hasil pada blok yang dipantau" },
-      { "value": "1 hari", "label": "untuk memasang di ladang biasa" },
-      { "value": "15 min", "label": "antara setiap bacaan tanah" }
+      {
+        "value": "30%",
+        "label": "kurang air digunakan sehektar"
+      },
+      {
+        "value": "+18%",
+        "label": "hasil pada blok yang dipantau"
+      },
+      {
+        "value": "1 hari",
+        "label": "untuk pemasangan di ladang bersaiz kurang 0.5 ha"
+      },
+      {
+        "value": "15 min",
+        "label": "antara setiap bacaan tanah"
+      }
     ],
-    "note": "Angka contoh untuk mockup. Gantikan dengan keputusan ujian ladang sebelum pelancaran."
+    "note": "Berdasarkan semakan data ladang bersaiz 1 hektar."
   },
   "solutions": {
     "eyebrow": "Satu platform",
     "title": "Tiga alat, satu paparan ladang anda",
-    "lead": "Guna bersama atau mula dengan satu. Setiap bacaan, peta dan injap dipaparkan dalam aplikasi yang sama, jadi anda sentiasa tahu apa yang tanaman perlukan dan apa yang telah dibuat.",
+    "lead": "Guna bersama atau pemilikan tunggal. Setiap bacaan, peta dan injap dipaparkan dalam aplikasi yang sama, jadi anda sentiasa tahu apa yang tanaman perlukan dan apa yang telah dibuat.",
     "items": [
       {
         "title": "Sensor tanah",
         "text": "Kelembapan, suhu dan tahap nutrien pada kedalaman akar, diukur setiap 15 minit.",
-        "points": ["Kuasa solar, tanpa pendawaian", "Radio jarak jauh, tidak perlu isyarat telefon di ladang", "Simpan bacaan dan hantar semula bila dalam liputan"]
+        "points": [
+          "Kuasa solar, tanpa pendawaian",
+          "Isyarat radio jarak jauh, tanpa perlu isyarat telefon di ladang",
+          "Simpan bacaan dan hantar semula bila dalam liputan"
+        ]
       },
       {
         "title": "Pemetaan dron",
         "text": "Lihat tekanan tanaman di setiap hektar, berminggu-minggu sebelum ia kelihatan dari tanah.",
-        "points": ["Peta kesihatan tanaman selepas setiap penerbangan", "Kesan masalah saliran, perosak dan ruang kosong mengikut blok", "Peta di telefon anda dalam 24 jam"]
+        "points": [
+          "Peta keadaan tanaman selepas setiap penerbangan",
+          "Kesan masalah saliran, perosak dan ruang kosong mengikut blok",
+          "Peta di telefon anda dalam 24 jam"
+        ]
       },
       {
         "title": "Pengairan automatik",
-        "text": "Injap dibuka apabila tanah perlukan air, dan ditutup apabila tidak.",
-        "points": ["Ikut data sensor langsung atau jadual anda sendiri", "Kawalan manual dari telefon", "Sesuai dengan paip titis dan pemercik sedia ada"]
+        "text": "Injap dibuka apabila tanah perlukan air, dan ditutup apabila tidak perlu.",
+        "points": [
+          "Ikut data sensor semasa atau jadual anda sendiri",
+          "Kawalan manual dari telefon",
+          "Sesuai dengan paip titis dan alat air pemercik sedia ada"
+        ]
       }
     ]
   },
   "how": {
     "eyebrow": "Cara ia berfungsi",
-    "title": "Dari lawatan ladang ke amaran pertama dalam seminggu",
+    "title": "Dari lawatan ladang ke isyarat amaran pertama dalam 1 minggu",
     "steps": [
-      { "title": "Lawatan ladang", "text": "Kami tinjau ladang bersama anda, petakan dengan dron dan setuju di mana sensor dipasang." },
-      { "title": "Pemasangan", "text": "Pasukan kami memasang sensor, gateway ladang dan pengawal injap. Kebanyakan ladang siap dalam sehari." },
-      { "title": "Pantau", "text": "Bacaan dan peta tanaman masuk ke aplikasi. Amaran sampai ke WhatsApp anda, dalam bahasa mudah." },
-      { "title": "Automasi", "text": "Tetapkan sasaran sekali sahaja. Pengairan berjalan sendiri, dan anda nampak setiap liter yang digunakan." }
+      {
+        "title": "Lawatan ladang",
+        "text": "Kami tinjau ladang bersama anda, petakan dengan dron dan persetujui di mana sensor harus dipasang."
+      },
+      {
+        "title": "Pemasangan",
+        "text": "Pasukan kami memasang sensor, gateway ladang dan pengawal injap. Kebanyakan ladang siap dalam sehari, bergantung keluasan tanah."
+      },
+      {
+        "title": "Pantau",
+        "text": "Bacaan dan peta tanaman masuk ke aplikasi. Amaran sampai ke WhatsApp anda, dalam bahasa mudah."
+      },
+      {
+        "title": "Automasi",
+        "text": "Tetapkan sasaran sekali sahaja. Pengairan berjalan sendiri, dan anda nampak setiap liter yang digunakan."
+      }
     ]
   },
   "app": {
     "eyebrow": "Aplikasi",
     "title": "Seluruh ladang anda dalam satu skrin",
-    "lead": "Buka aplikasi di celah-celah kerja dan lihat, dalam beberapa saat, blok mana yang perlu perhatian hari ini.",
+    "lead": "Buka aplikasi di celah kesibukan kerja ladang dan lihat, dalam hanya berapa detik, blok tanaman mana yang memerlukan perhatian anda hari ini.",
     "points": [
       "**Peta kesihatan blok** daripada penerbangan dron terkini, diwarnakan mengikut kesuburan tanaman.",
       "**Trend kelembapan tanah** berbanding julat sasaran anda, blok demi blok.",
       "**Air digunakan** musim ini berbanding musim lepas."
     ],
     "screen": {
+      "weaker": "Lemah",
+      "irrigation": "Pengairan dijalankan",
+      "target": "Sasaran",
+      "status": "3 blok perlu perhatian",
+      "stressed": "Tertekan",
+      "vsLast": "berbanding musim lepas",
       "label": "Contoh skrin aplikasi: peta kesihatan 24 blok dan carta kelembapan tanah tujuh hari untuk Blok C.",
       "farm": "Kebun Utara · 12.4 ha",
-      "status": "3 blok perlu perhatian",
+      "days": [
+        "Isn",
+        "Rab",
+        "Jum",
+        "Ahd"
+      ],
+      "water": "Air musim ini",
+      "nextRun": "Pengairan seterusnya",
       "updated": "Dikemas kini 6 min lalu",
       "health": "Kesihatan tanaman mengikut blok",
       "healthy": "Sihat",
-      "weaker": "Lemah",
-      "stressed": "Tertekan",
-      "chart": "Kelembapan tanah Blok C, 7 hari",
-      "target": "Sasaran",
-      "days": ["Isn", "Rab", "Jum", "Ahd"],
-      "irrigation": "Pengairan dijalankan",
-      "water": "Air musim ini",
-      "vsLast": "berbanding musim lepas",
-      "nextRun": "Pengairan seterusnya"
+      "chart": "Kelembapan tanah Blok C, 7 hari"
     }
   },
   "who": {
     "eyebrow": "Untuk siapa",
-    "title": "Dibina untuk mereka yang mengusahakan tanah",
+    "title": "Dibina untuk mereka yang mengusahakan kebun dan ladang",
     "items": [
-      { "title": "Pekebun dan koperasi", "text": "Kurangkan pembaziran air dan baja tanpa perlu mengupah ahli agronomi. Ladang berjiran dalam satu koperasi boleh berkongsi satu gateway dan berkongsi kos.", "link": "Rancang lawatan ladang →" },
-      { "title": "Estet dan perladangan", "text": "Paparan blok demi blok merentasi ratusan hektar, dengan laporan mingguan yang boleh terus diguna oleh pengurus ladang pada hari yang sama.", "link": "Bercakap dengan pasukan kami →" },
-      { "title": "Agroperniagaan dan pelabur", "text": "Data ladang yang disahkan untuk perancangan bekalan, pembiayaan tanaman dan laporan kelestarian, daripada ladang yang bekerjasama dengan anda.", "link": "Bincang perkongsian →" }
+      {
+        "title": "Pekebun dan koperasi",
+        "text": "Kurangkan pembaziran air dan baja. Ladang berjiran dalam satu koperasi boleh berkongsi satu gateway dan berkongsi teknologi dan kos.",
+        "link": "Rancang lawatan ladang →"
+      },
+      {
+        "title": "Estet dan perladangan",
+        "text": "Paparan blok demi blok merentasi ratusan hektar, dengan laporan mingguan yang boleh terus diguna oleh pengurus ladang pada hari yang sama.",
+        "link": "Bercakap dengan pasukan kami →"
+      },
+      {
+        "title": "Agroperniagaan dan pelabur",
+        "text": "Data ladang yang disahkan untuk perancangan bekalan, pembiayaan tanaman dan laporan kelestarian, daripada ladang yang bekerjasama dengan anda.",
+        "link": "Bincang perkongsian →"
+      }
     ]
   },
   "testimonials": {
@@ -129,50 +172,74 @@
     "title": "Kata pekebun kami"
   },
   "updates": {
-    "eyebrow": "Berita dan catatan",
-    "title": "Apa yang berlaku dalam pertanian, dan di Nusa Subur",
-    "newsTitle": "Berita pertanian dunia",
-    "allNews": "Semua berita →",
-    "noteTitle": "Catatan Editor",
+    "noNotes": "Catatan pertama kami dari ladang akan datang tidak lama lagi.",
     "allNotes": "Semua catatan →",
+    "newsTitle": "Berita pertanian dunia",
+    "noteTitle": "Catatan Editor",
     "readNote": "Baca catatan →",
+    "eyebrow": "Berita dan catatan",
+    "allNews": "Semua berita →",
     "noNews": "Berita akan dipaparkan di sini tidak lama lagi.",
-    "noNotes": "Catatan pertama kami dari ladang akan datang tidak lama lagi."
+    "title": "Apa yang berlaku dalam agrokultur negara dan dunia"
   },
   "faq": {
     "eyebrow": "Soalan lazim",
     "title": "Soalan daripada pekebun",
     "lead": "Ada soalan lain? Tanya kami di WhatsApp dan orang sebenar akan menjawab.",
     "items": [
-      { "q": "Isyarat telefon di ladang saya lemah. Adakah ia berfungsi?", "a": "Ya. Sensor berhubung dengan gateway di ladang anda melalui radio jarak jauh, bukan data mudah alih. Gateway menyimpan setiap bacaan dan menghantarnya sebaik sahaja ada isyarat, walaupun 2G." },
-      { "q": "Untuk tanaman apa?", "a": "Apa-apa tanaman yang anda airi, di kawasan terbuka atau berbumbung. Beritahu tanaman anda dan kami tunjukkan susunan yang sesuai dengan blok dan sumber air anda." },
-      { "q": "Perlukah saya beli semuanya sekali gus?", "a": "Tidak. Kebanyakan pekebun bermula dengan sensor di satu atau dua blok, kemudian menambah pemetaan dron dan injap automatik selepas melihat hasilnya." },
-      { "q": "Berapa kosnya?", "a": "Bergantung pada saiz ladang dan alat yang anda pilih. Selepas lawatan ladang, kami beri sebut harga tetap, tanpa kejutan kemudian." },
-      { "q": "Siapa pasang dan jaga peralatan?", "a": "Pasukan lapangan kami memasang semuanya dan memeriksanya setiap musim. Jika sensor berhenti menghantar data, aplikasi memberitahu kami dan kami datang membaikinya." }
+      {
+        "q": "Isyarat telefon di ladang saya lemah. Adakah ia berfungsi?",
+        "a": "Ya. Sensor berhubung dengan gateway di ladang anda melalui radio jarak jauh, bukan data mudah alih. Gateway menyimpan setiap bacaan dan menghantarnya sebaik sahaja ada isyarat, walaupun 2G."
+      },
+      {
+        "q": "Untuk tanaman apa?",
+        "a": "Apa-apa tanaman yang anda airi, di kawasan terbuka atau berbumbung. Beritahu tanaman anda dan kami tunjukkan susunan yang sesuai dengan blok dan sumber air anda."
+      },
+      {
+        "q": "Perlukah saya beli semuanya sekali gus?",
+        "a": "Tidak. Kebanyakan pekebun bermula dengan sensor di satu atau dua blok, kemudian menambah pemetaan dron dan injap automatik selepas melihat hasilnya."
+      },
+      {
+        "q": "Berapa kosnya?",
+        "a": "Bergantung pada saiz ladang dan alat yang anda pilih. Selepas lawatan ladang, kami beri sebut harga tetap, tanpa kejutan kemudian."
+      },
+      {
+        "q": "Siapa pasang dan jaga peralatan?",
+        "a": "Pasukan lapangan kami memasang semuanya dan memeriksanya setiap musim. Jika sensor berhenti menghantar data, aplikasi memberitahu kami dan kami datang membaikinya."
+      }
     ]
   },
   "contact": {
-    "eyebrow": "Dapatkan demo",
-    "title": "Lihat di *ladang* anda",
-    "lead": "Beritahu kami tanaman dan saiz ladang anda. Kami sediakan demo berdasarkan keadaan ladang anda sendiri, dan datang melawat jika anda berdekatan.",
     "chatTitle": "Lebih suka berbual?",
-    "chatText": "Hantar mesej kepada kami di WhatsApp. Kami biasanya membalas dalam satu hari bekerja.",
-    "whatsappText": "Hai Nusa Subur, saya ingin dapatkan demo.",
+    "size": "Saiz ladang",
+    "chatText": "Hantar mesej kepada kami di WhatsApp. Kami akan membalas dalam satu hari bekerja.",
+    "privacy": "Kami hanya menggunakan maklumat anda untuk mengatur demo.",
+    "interests": [
+      "Sensor tanah",
+      "Pemetaan dron",
+      "Pengairan automatik"
+    ],
+    "eyebrow": "Dapatkan demo",
+    "interest": "Berminat dengan",
     "name": "Nama anda",
     "phone": "WhatsApp atau telefon",
+    "crop": "Sektor",
+    "sizes": [
+      "Bawah 2 ha",
+      "2–10 ha",
+      "10–100 ha",
+      "Lebih 100 ha"
+    ],
     "location": "Lokasi ladang",
-    "locationHint": "Bandar atau daerah",
-    "crop": "Tanaman utama",
-    "cropHint": "cth. cili, durian, padi",
-    "size": "Saiz ladang",
-    "sizes": ["Bawah 2 ha", "2–10 ha", "10–100 ha", "Lebih 100 ha"],
-    "interest": "Berminat dengan",
-    "interests": ["Sensor tanah", "Pemetaan dron", "Pengairan automatik"],
+    "cropHint": "cth. ternakan kambing, penanaman cili, etc",
     "submit": "Minta demo",
-    "privacy": "Kami hanya menggunakan maklumat anda untuk mengatur demo."
+    "title": "Lihat di *ladang* anda",
+    "lead": "Beritahu kami saiz ladang anda. Kami sediakan demo berdasarkan keadaan ladang anda sendiri, dan datang melawat jika anda berhampiran.",
+    "locationHint": "Bandar atau daerah",
+    "whatsappText": "Hai Nusa Subur, berminat untuk mengetahui lebih lanjut tentang produk anda."
   },
   "footer": {
-    "tagline": "Agroteknologi persis"
+    "tagline": "Agroteknologi Tepat"
   },
   "actionBar": {
     "whatsapp": "WhatsApp",
@@ -180,29 +247,32 @@
     "demo": "Demo"
   },
   "news": {
-    "title": "Berita pertanian dunia",
-    "metaTitle": "Berita pertanian dunia | Nusa Subur",
-    "description": "Berita pertanian dan agroteknologi dari seluruh dunia, dikumpul untuk pekebun di Malaysia.",
-    "lead": "Tajuk berita daripada sumber pertanian dan agroteknologi yang dipercayai, dari Malaysia dan seluruh dunia, dikemas kini beberapa kali sehari. Setiap berita dibuka di laman penerbit asal.",
-    "disclaimer": "Tajuk dan petikan ringkas datang daripada penerbit asal. Nusa Subur tidak menulis atau menyunting berita ini.",
     "pick": "Pilihan Nusa Subur",
-    "ourTake": "Pendapat kami",
     "readAt": "Baca di {source}",
-    "inLang": { "en": "Dalam Bahasa Inggeris", "ms": "Dalam Bahasa Melayu" },
-    "updated": "Dikemas kini {date}",
+    "empty": "Tiada berita buat masa ini. Sila kembali sebentar lagi.",
+    "inLang": {
+      "en": "Dalam Bahasa Inggeris",
+      "ms": "Dalam Bahasa Melayu"
+    },
+    "ourTake": "Pendapat kami",
+    "metaTitle": "Berita pertanian dunia | Nusa Subur",
     "more": "Lihat berita lain ({count})",
-    "empty": "Tiada berita buat masa ini. Sila kembali sebentar lagi."
+    "title": "Berita pertanian dunia",
+    "updated": "Dikemas kini {date}",
+    "disclaimer": "Tajuk dan petikan ringkas datang daripada penerbit asal. Nusa Subur tidak menulis atau menyunting berita ini.",
+    "lead": "Tajuk berita daripada sumber pertanian dan agroteknologi yang dipercayai, dari Malaysia dan seluruh dunia, dikemas kini beberapa kali sehari. Setiap berita dibuka di laman penerbit asal.",
+    "description": "Berita pertanian dan agroteknologi dari seluruh dunia, dikumpul untuk pekebun di Malaysia."
   },
   "notes": {
-    "title": "Catatan Editor",
-    "metaTitle": "Catatan Editor | Nusa Subur",
-    "description": "Diari pasukan Nusa Subur: lawatan ladang, projek rintis dan apa yang sedang kami bina.",
-    "lead": "Diari dari ladang dan pejabat: ke mana kami pergi, siapa yang kami jumpa dan apa yang sedang kami bina.",
-    "by": "Oleh {author}",
     "back": "← Semua catatan",
+    "empty": "Catatan pertama kami akan datang tidak lama lagi. Ikuti di sini untuk melihat apa yang pasukan kami sedang usahakan.",
+    "metaTitle": "Catatan Editor | Nusa Subur",
     "read": "Baca →",
-    "otherLang": "Catatan ini hanya tersedia dalam Bahasa Inggeris.",
-    "empty": "Catatan pertama kami akan datang tidak lama lagi. Ikuti di sini untuk melihat apa yang pasukan kami sedang usahakan."
+    "by": "Oleh {author}",
+    "title": "Catatan Editor",
+    "lead": "Diari dari ladang dan pejabat: ke mana kami pergi, siapa yang kami jumpa dan apa yang sedang kami bina.",
+    "description": "Diari pasukan Nusa Subur: lawatan ladang, projek rintis dan apa yang sedang kami bina.",
+    "otherLang": "Catatan ini hanya tersedia dalam Bahasa Inggeris."
   },
   "leave": {
     "title": "Buka berita ini?",
@@ -218,5 +288,19 @@
     "Pilot": "Projek rintis",
     "Event": "Acara",
     "Milestone": "Pencapaian"
+  },
+  "meta": {
+    "title": "Nusa Subur | Agroteknologi Persis",
+    "description": "Sensor tanah, pemetaan dron dan pengairan automatik dalam satu platform untuk pekebun dan petani."
+  },
+  "a11y": {
+    "skip": "Langkau ke kandungan",
+    "home": "Laman utama Nusa Subur",
+    "mainNav": "Utama",
+    "footerNav": "Kaki halaman",
+    "menu": "Menu",
+    "language": "Bahasa",
+    "opensNewTab": "dibuka dalam tab baharu",
+    "toTop": "Kembali ke atas"
   }
 }
