@@ -189,6 +189,7 @@
     "readAt": "Baca di {source}",
     "inLang": { "en": "Dalam Bahasa Inggeris", "ms": "Dalam Bahasa Melayu" },
     "updated": "Dikemas kini {date}",
+    "more": "Lihat berita lain ({count})",
     "empty": "Tiada berita buat masa ini. Sila kembali sebentar lagi."
   },
   "notes": {
