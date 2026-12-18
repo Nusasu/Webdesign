@@ -266,3 +266,14 @@
   inset: 0; /* keep it centred on every browser */
   &::backdrop { background: rgb(1 12 30 / 0.75); backdrop-filter: blur(4px); }
 }
+
+/* Brand checkbox: navy box, soft-cyan border, green tick when checked */
+@utility check {
+  @apply relative grid size-5 shrink-0 cursor-pointer appearance-none place-items-center rounded-md border border-soft-cyan/70 bg-navy-950 transition;
+  &:checked { @apply border-green bg-green; }
+  &:checked::after {
+    content: "";
+    @apply mb-0.5 h-2.5 w-1.5 rotate-45 border-r-2 border-b-2 border-navy-950;
+  }
+  &:focus-visible { @apply outline-3 outline-offset-2 outline-lime; }
+}

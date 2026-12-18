@@ -34,13 +34,13 @@ function leaveDialog(t) {
     <form method="dialog" class="rounded-card border border-navy-700 bg-navy-900 p-5 shadow-card">
       <h2 id="leave-title" class="text-sm tracking-[0.2em]">${esc(t.leave.title)}</h2>
       <p id="leave-text" class="mt-2 text-mist">${fill(t.leave.text, { source: '\u0000' }).replace('\u0000', '<strong data-leave-source class="text-white"></strong>')}</p>
-      <div class="mt-4 grid grid-cols-2 gap-2">
-        <button value="stay" class="btn-secondary min-h-11 px-2 text-[0.65rem] tracking-[0.15em]">${esc(t.leave.stay)}</button>
-        <button value="go" class="btn-primary min-h-11 px-2 text-[0.65rem] tracking-[0.15em]" autofocus>${esc(t.leave.continue)}</button>
-      </div>
-      <label class="mt-3 flex min-h-10 cursor-pointer items-center justify-center gap-2 text-xs text-mist">
-        <input type="checkbox" name="remember" class="size-4 accent-green">${esc(t.leave.remember)}
+      <label class="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 text-sm text-mist">
+        <input type="checkbox" name="remember" class="check">${esc(t.leave.remember)}
       </label>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <button value="stay" class="btn-secondary min-h-11 whitespace-nowrap px-2 text-[0.65rem] tracking-[0.12em]">${esc(t.leave.stay)}</button>
+        <button value="go" class="btn-primary min-h-11 whitespace-nowrap px-2 text-[0.65rem] tracking-[0.12em]" autofocus>${esc(t.leave.continue)}</button>
+      </div>
     </form>
   </dialog>
   <script>
