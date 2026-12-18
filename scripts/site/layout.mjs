@@ -160,14 +160,14 @@ export function layout(page) {
   ${ICONS}
 
   <header class="${overlayHeader ? 'absolute inset-x-0 top-0' : 'relative border-b border-navy-700'} z-10">
-    <div class="container-page flex h-20 items-center justify-between gap-3 xl:gap-6 2xl:max-w-7xl">
+    <div class="container-page flex h-20 items-center justify-between gap-3 xl:gap-6 2xl:max-w-[85rem]">
       <a href="${home}" aria-label="${esc(t.a11y.home)}" class="shrink-0">
         <img src="${root}assets/brand/logo-white-text.svg" alt="Nusa Subur" width="192" height="30" class="h-5 w-auto sm:h-8">
       </a>
       <!-- Thin divider + space so the first menu item never reads as part of the brand name -->
       <span class="hidden h-6 w-px shrink-0 bg-navy-700 xl:block" aria-hidden="true"></span>
       <nav aria-label="${esc(t.a11y.mainNav)}" class="hidden min-w-0 flex-1 xl:block">
-        <ul class="flex items-center justify-center gap-4 font-display text-[0.65rem] uppercase tracking-[0.1em]">
+        <ul class="flex items-center justify-center gap-4 font-display text-[0.6875rem] uppercase tracking-[0.1em] 2xl:text-xs">
           ${navItems.map((i) => navLink(i, 'whitespace-nowrap text-mist hover:text-white hover:no-underline aria-[current=page]:text-lime')).join('\n          ')}
         </ul>
       </nav>
