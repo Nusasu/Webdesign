@@ -24,6 +24,7 @@
     "testimonials": "Testimonials",
     "news": "News",
     "notes": "Editor's Note",
+    "shop": "Shop",
     "faq": "FAQ",
     "contact": "Contact",
     "demo": "Get a demo"
@@ -203,6 +204,60 @@
     "read": "Read →",
     "otherLang": "This note is only available in Bahasa Melayu.",
     "empty": "Our first note is coming soon. Follow along here to see what the team is up to."
+  },
+  "shop": {
+    "title": "Shop",
+    "metaTitle": "Shop: sensors and smart farm equipment | Nusa Subur",
+    "description": "Sensors, smart equipment and tools for crop, livestock and fish farms from Nusa Subur. Order on WhatsApp and we confirm stock, delivery and payment with you.",
+    "lead": "Sensors, smart equipment and tools for crop, livestock and fish farms. Tap **Order on WhatsApp**: we confirm stock, delivery and payment with you before anything is charged.",
+    "jump": "Sectors",
+    "sectors": {
+      "crops": "Crops",
+      "livestock": "Livestock",
+      "fisheries": "Fisheries"
+    },
+    "categories": {
+      "Sensors": "Sensors",
+      "Irrigation": "Irrigation",
+      "Drone services": "Drone services",
+      "Feeding": "Feeding",
+      "Aeration & water quality": "Aeration & water quality",
+      "Farm tools": "Farm tools",
+      "Starter packages": "Starter packages",
+      "Spare parts": "Spare parts"
+    },
+    "stock": {
+      "in_stock": "In stock",
+      "to_order": "Made to order",
+      "out_of_stock": "Out of stock"
+    },
+    "askPrice": "Ask for price",
+    "order": "Order on WhatsApp",
+    "ask": "Ask on WhatsApp",
+    "orderText": "Hi Nusa Subur, I'd like to order: {product} ({price}). {link}",
+    "askText": "Hi Nusa Subur, I'd like to ask about: {product}. {link}",
+    "details": "Details →",
+    "back": "← All products",
+    "specs": "Specifications",
+    "otherLang": "This product is only described in Bahasa Melayu.",
+    "noPhoto": "No photo yet",
+    "howTitle": "How ordering works",
+    "steps": [
+      {
+        "title": "Tap Order on WhatsApp",
+        "text": "A chat opens with the product and price already typed. Add the quantity and your town."
+      },
+      {
+        "title": "We confirm with you",
+        "text": "We reply with stock, delivery cost and timing. Nothing is charged yet."
+      },
+      {
+        "title": "Pay and receive",
+        "text": "Pay by bank transfer once you agree. We deliver or install, and help you set it up."
+      }
+    ],
+    "note": "Prices in RM. Delivery and installation are quoted separately.",
+    "empty": "Our first products are coming soon. Message us on WhatsApp to ask about sensors and smart equipment for your crops, livestock or fish ponds."
   },
   "leave": {
     "title": "Open this story?",

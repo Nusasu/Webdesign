@@ -7,7 +7,7 @@ SECTION = {
  'meta':'Search and link previews','a11y':'Screen reader labels','nav':'Menu and buttons','hero':'1. Top of home page',
  'numbers':'2. Numbers band','solutions':'3. Solutions','how':'4. How it works','app':'5. App preview','who':"6. Who it's for",
  'testimonials':'7. Testimonials heading','updates':'8. News and notes block (home)','faq':'9. FAQ','contact':'10. Demo form',
- 'footer':'Footer','actionBar':'Phone bottom bar','news':'News page','notes':"Editor's Note pages",'leave':'News popup','tags':"Editor's Note tag names",
+ 'footer':'Footer','actionBar':'Phone bottom bar','news':'News page','notes':"Editor's Note pages",'shop':'Shop pages','leave':'News popup','tags':"Editor's Note tag names",
 }
 KEY = {'title':'Title','eyebrow':'Small label above title','lead':'Intro text','text':'Text','points':'Bullet points','items':'Items',
  'label':'Label','value':'Figure','q':'Question','a':'Answer','link':'Link text','steps':'Steps','description':'Description',

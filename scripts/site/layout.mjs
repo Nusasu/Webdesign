@@ -15,6 +15,10 @@ export const ICONS = `<svg width="0" height="0" class="absolute" aria-hidden="tr
     <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2Z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><path d="M4 20l2.5-2.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-barn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6v10H3V10Z"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c3.5-4.5 9-6 13.5-2L20 7v10l-4-3c-4.5 4-10 2.5-13.5-2Z"/><path d="M7 11.5h.01"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>`;
 
@@ -85,11 +89,14 @@ function leaveDialog(t) {
  * @param {string} page.description
  * @param {string} page.body       HTML inside <main>
  * @param {boolean} [page.hasTestimonials]
+ * @param {boolean} [page.hasProducts]    show the Shop link (only once a product is published)
+ * @param {string} [page.head]            extra tags for <head> (e.g. structured data)
+ * @param {string} [page.whatsappText]    message typed into WhatsApp by the phone bar button
  * @param {string} [page.ogType]
  * @param {boolean} [page.overlayHeader]  header floats over the first section (home page)
  */
 export function layout(page) {
-  const { lang, path, alternates, title, description, body, hasTestimonials = false, ogType = 'website', overlayHeader = false } = page;
+  const { lang, path, alternates, title, description, body, hasTestimonials = false, hasProducts = false, head = '', whatsappText, ogType = 'website', overlayHeader = false } = page;
   const t = strings[lang];
   const root = rootFrom(path);
   const home = root + route(lang, 'home');
@@ -103,6 +110,7 @@ export function layout(page) {
     ...(hasTestimonials ? [[anchor('testimonials'), t.nav.testimonials, false]] : []),
     [root + route(lang, 'news'), t.nav.news, path.startsWith(route(lang, 'news'))],
     [root + route(lang, 'notes'), t.nav.notes, path.startsWith(route(lang, 'notes'))],
+    ...(hasProducts ? [[root + route(lang, 'shop'), t.nav.shop, path.startsWith(route(lang, 'shop'))]] : []),
     [anchor('faq'), t.nav.faq, false],
   ];
   const navLink = ([href, label, current], cls) =>
@@ -152,6 +160,7 @@ export function layout(page) {
   <link rel="preload" href="${root}assets/fonts/michroma-lambda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}styles/main.css?v=${ASSET_VERSION}">
+  ${head}
 </head>
 <body class="flex min-h-dvh flex-col pb-20 lg:pb-0">
   <span id="top" tabindex="-1" class="sr-only">Nusa Subur</span>
@@ -210,7 +219,7 @@ ${body}
   <!-- Phones: actions always within thumb reach -->
   <div id="action-bar" class="fixed inset-x-0 bottom-0 z-20 border-t border-navy-700 bg-navy-950/95 px-4 py-3 backdrop-blur transition-transform duration-300 data-[hidden]:translate-y-full lg:hidden">
     <div class="mx-auto flex max-w-md gap-3">
-      <a class="btn flex-1 bg-green px-3 tracking-[0.2em] text-navy-950 hover:brightness-110" href="${whatsapp(t.actionBar.whatsappText)}">
+      <a class="btn flex-1 bg-green px-3 tracking-[0.2em] text-navy-950 hover:brightness-110" href="${esc(whatsapp(whatsappText ?? t.actionBar.whatsappText))}">
         <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-chat"/></svg>${esc(t.actionBar.whatsapp)}
       </a>
       <a class="btn-secondary flex-1 px-3 tracking-[0.2em]" href="${anchor('contact')}">${esc(t.actionBar.demo)}</a>
