@@ -10,6 +10,7 @@
     "how": "Cara berfungsi",
     "news": "Berita",
     "testimonials": "Testimoni",
+    "shop": "Kedai",
     "faq": "Soalan lazim",
     "solutions": "Penyelesaian",
     "who": "Untuk siapa"
@@ -273,6 +274,52 @@
     "lead": "Diari dari ladang dan pejabat: ke mana kami pergi, siapa yang kami jumpa dan apa yang sedang kami bina.",
     "description": "Diari pasukan Nusa Subur: lawatan ladang, projek rintis dan apa yang sedang kami bina.",
     "otherLang": "Catatan ini hanya tersedia dalam Bahasa Inggeris."
+  },
+  "shop": {
+    "title": "Kedai",
+    "metaTitle": "Kedai: sensor, pengairan dan alatan ladang | Nusa Subur",
+    "description": "Sensor tanah, kit pengairan, perkhidmatan dron dan alatan ladang daripada Nusa Subur. Pesan melalui WhatsApp dan kami sahkan stok, penghantaran dan bayaran dengan anda.",
+    "lead": "Sensor, kit pengairan dan alatan ladang yang kami guna di ladang perintis kami sendiri. Tekan **Pesan di WhatsApp**: kami sahkan stok, penghantaran dan bayaran dengan anda sebelum sebarang caj.",
+    "jump": "Kategori",
+    "categories": {
+      "Sensors": "Sensor",
+      "Irrigation": "Pengairan",
+      "Drone services": "Perkhidmatan dron",
+      "Farm tools": "Alatan ladang",
+      "Spare parts": "Alat ganti"
+    },
+    "stock": {
+      "in_stock": "Ada stok",
+      "to_order": "Tempahan",
+      "out_of_stock": "Habis stok"
+    },
+    "askPrice": "Tanya harga",
+    "order": "Pesan di WhatsApp",
+    "ask": "Tanya di WhatsApp",
+    "orderText": "Hai Nusa Subur, saya nak pesan: {product} ({price}). {link}",
+    "askText": "Hai Nusa Subur, saya nak tanya tentang: {product}. {link}",
+    "details": "Butiran →",
+    "back": "← Semua produk",
+    "specs": "Spesifikasi",
+    "otherLang": "Produk ini hanya diterangkan dalam Bahasa Inggeris.",
+    "noPhoto": "Tiada gambar lagi",
+    "howTitle": "Cara memesan",
+    "steps": [
+      {
+        "title": "Tekan Pesan di WhatsApp",
+        "text": "Sembang dibuka dengan nama produk dan harga sudah ditaip. Tambah kuantiti dan bandar anda."
+      },
+      {
+        "title": "Kami sahkan dengan anda",
+        "text": "Kami balas dengan stok, kos dan masa penghantaran. Belum ada sebarang caj."
+      },
+      {
+        "title": "Bayar dan terima",
+        "text": "Bayar melalui pindahan bank setelah setuju. Kami hantar atau pasang, dan bantu anda mula guna."
+      }
+    ],
+    "note": "Harga dalam RM. Penghantaran dan pemasangan disebut harga berasingan.",
+    "empty": "Produk pertama kami akan tiba tidak lama lagi. Hantar mesej WhatsApp untuk bertanya tentang sensor, kit pengairan atau pemetaan dron."
   },
   "leave": {
     "title": "Buka berita ini?",

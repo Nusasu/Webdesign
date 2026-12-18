@@ -1,6 +1,8 @@
 // Builds every HTML page, in each language, into dist/.
 //   Bahasa Melayu (default): /, /berita/, /catatan-editor/, /catatan-editor/<slug>/
+//                            /kedai/, /kedai/<slug>/
 //   English:                 /en/, /en/news/, /en/editors-note/, /en/editors-note/<slug>/
+//                            /en/shop/, /en/shop/<slug>/
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadCollection } from './content.mjs';
@@ -9,6 +11,7 @@ import { layout } from './layout.mjs';
 import { homeBody } from './pages/home.mjs';
 import { newsBody } from './pages/news.mjs';
 import { noteBody, noteDescription, notesListBody } from './pages/notes.mjs';
+import { orderMessage, productBody, productDescription, productJsonLd, productTitle, shopListBody } from './pages/shop.mjs';
 import { rootFrom, route, safeUrl, site, strings } from './util.mjs';
 
 const DIST = 'dist';
@@ -25,6 +28,7 @@ export async function renderPages({ fetchNews = true } = {}) {
   const testimonials = loadCollection('testimonials', 'quote');
   const picks = loadCollection('news', 'title');
   const notes = loadCollection('editors-notes', 'title');
+  const products = loadCollection('products', 'name');
   const feed = fetchNews ? await loadFeedNews() : { fetchedAt: null, items: [] };
   let count = 0;
 
@@ -41,7 +45,8 @@ export async function renderPages({ fetchNews = true } = {}) {
       .map((e) => ({ ...e.byLang[lang], featured: e.byLang[lang].data.featured !== false }))
       .sort((a, b) => b.featured - a.featured)
       .slice(0, 6);
-    const common = { lang, hasTestimonials: featured.length > 0 };
+    // The Shop link appears in the menu once at least one product is published.
+    const common = { lang, hasTestimonials: featured.length > 0, hasProducts: products.length > 0 };
 
     let path = route(lang, 'home');
     write(path, layout({
@@ -72,8 +77,26 @@ export async function renderPages({ fetchNews = true } = {}) {
         body: noteBody({ t, lang, root: rootFrom(path), note }),
       }));
     }
-    count += 3 + notes.length;
+    path = route(lang, 'shop');
+    write(path, layout({
+      ...common, path, alternates: alternatesFor('shop'),
+      title: t.shop.metaTitle, description: t.shop.description,
+      body: shopListBody({ t, lang, root: rootFrom(path), products }),
+    }));
+
+    for (const product of products) {
+      path = route(lang, 'shop', product.slug);
+      write(path, layout({
+        ...common, path, ogType: 'product', alternates: alternatesFor('shop', product.slug),
+        title: productTitle(product, lang), description: productDescription(product, lang),
+        head: productJsonLd(product, lang),
+        // The phone bar's WhatsApp button also asks about this product.
+        whatsappText: orderMessage(product, t, lang),
+        body: productBody({ t, lang, root: rootFrom(path), product }),
+      }));
+    }
+    count += 4 + notes.length + products.length;
   }
 
-  console.log(`Rendered ${count} pages (${testimonials.length} testimonials, ${picks.length} news picks, ${feed.items.length} feed headlines, ${notes.length} editor's notes)`);
+  console.log(`Rendered ${count} pages (${testimonials.length} testimonials, ${picks.length} news picks, ${feed.items.length} feed headlines, ${notes.length} editor's notes, ${products.length} products)`);
 }

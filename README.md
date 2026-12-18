@@ -106,6 +106,8 @@ same page in the other language.
 | World agri news | `/berita/` | `/en/news/` |
 | Editor's Note | `/catatan-editor/` | `/en/editors-note/` |
 | One note | `/catatan-editor/<slug>/` | `/en/editors-note/<slug>/` |
+| Shop | `/kedai/` | `/en/shop/` |
+| One product | `/kedai/<slug>/` | `/en/shop/<slug>/` |
 
 All fixed copy is in `src/i18n/ms.json` and `src/i18n/en.json` (same keys in
 both). It can be edited in /admin under **Site text** (one entry per language),
@@ -136,9 +138,31 @@ are listed first on the Malay page, English ones first on the English page.
 - Local builds have no feed access in some environments: `NEWS_FEEDS=off npm run dev`
   uses the saved list instead of fetching.
 
+## Shop (order on WhatsApp)
+
+The shop lists products added in /admin under **Shop products**: name, category,
+price in RM (optional; empty shows "Ask for price"), unit ("per set"), stock
+(in stock, made to order, out of stock), photo, short description,
+specifications and optional longer details. Each product gets its own page.
+
+- There is no cart or online payment yet. Every product has an **Order on
+  WhatsApp** button that opens a chat with the product name, price and page
+  link already typed. On a product page the phone bar's WhatsApp button sends
+  the same message. Payment links (ToyyibPay, Billplz) can be added later.
+- The WhatsApp number is not on the site yet: buttons open WhatsApp without a
+  recipient until the number is added in `whatsapp()` in `scripts/site/layout.mjs`.
+- The **Shop** menu link only appears once at least one product is published.
+  Until then `/kedai/` shows a short "coming soon, WhatsApp us" note.
+- Up to 6 products show in one grid with the category on each card; with more,
+  the page splits into one section per category with jump links.
+- Product pages include schema.org Product data (name, price in MYR, stock) so
+  search engines can show the price.
+- The three products in `src/content/products/` are hidden examples
+  (`draft: true`, marked PLACEHOLDER). See them with `INCLUDE_DRAFTS=1 npm run dev`.
+
 ## Editing content (CMS)
 
-Testimonials, world agri news and the Editor's Note are managed with
+Testimonials, world agri news, the Editor's Note and shop products are managed with
 [Decap CMS](https://decapcms.org) at `/admin/` (live: https://nusasu.github.io/Webdesign/admin/).
 Log in with GitHub, pick a section, fill in the form and tap **Publish**. Each
 entry is committed to `src/content/<section>/` as a Markdown file, and photos go
