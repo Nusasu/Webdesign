@@ -284,3 +284,29 @@
   & > summary::-webkit-details-marker { display: none; }
   &[open] > summary { display: none; }
 }
+
+/* Back-to-top button: bottom right, above the phone action bar. */
+@utility to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  z-index: 19;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-navy-700);
+  background-color: color-mix(in srgb, var(--color-navy-950) 92%, transparent);
+  color: var(--color-green);
+  box-shadow: 0 6px 20px rgb(1 12 30 / 0.45);
+  backdrop-filter: blur(6px);
+  transition: opacity 200ms, transform 200ms, bottom 300ms, border-color 150ms;
+  &:hover, &:focus-visible { border-color: var(--color-green); }
+  &:focus-visible { outline: 2px solid var(--color-soft-cyan); outline-offset: 3px; }
+  &[data-hidden] { opacity: 0; transform: translateY(0.75rem); pointer-events: none; visibility: hidden; transition: opacity 200ms, transform 200ms, visibility 0s 200ms; }
+  /* When the phone action bar slides away, drop down into its place. */
+  #action-bar[data-hidden] ~ & { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 64rem) { right: 1.5rem; &, #action-bar[data-hidden] ~ & { bottom: 1.5rem; } }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}

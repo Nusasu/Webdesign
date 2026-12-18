@@ -14,6 +14,7 @@ export const ICONS = `<svg width="0" height="0" class="absolute" aria-hidden="tr
     <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>`;
 
@@ -153,6 +154,7 @@ export function layout(page) {
   <link rel="stylesheet" href="${root}styles/main.css?v=${ASSET_VERSION}">
 </head>
 <body class="flex min-h-dvh flex-col pb-20 lg:pb-0">
+  <span id="top" tabindex="-1" class="sr-only">Nusa Subur</span>
   <a class="skip-link" href="#main">${esc(t.a11y.skip)}</a>
 
   ${ICONS}
@@ -212,12 +214,35 @@ ${body}
       <a class="btn-secondary flex-1 px-3 tracking-[0.2em]" href="${anchor('contact')}">${esc(t.actionBar.demo)}</a>
     </div>
   </div>
+
+  <!-- Back to top: shows once the reader has scrolled past the first screen.
+       Without JavaScript it is still a plain link to the top of the page. -->
+  <a id="to-top" href="#top" class="to-top" data-hidden aria-label="${esc(t.a11y.toTop)}" title="${esc(t.a11y.toTop)}">
+    <svg class="size-5" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </a>
 ${body.includes('data-leave=') ? leaveDialog(t) : ''}
   <script>
     // Hide the phone action bar while the home hero (with its own buttons) or the demo form is on screen,
     // and close the menu after a link in it is tapped.
     (() => {
       document.querySelectorAll('details.menu a').forEach((a) => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+
+      // Back to top: visible after one screen of scrolling. Scrolls smoothly (unless the reader
+      // prefers reduced motion, handled in CSS) and moves keyboard focus back to the top.
+      const toTop = document.getElementById('to-top');
+      if (toTop) {
+        let ticking = false;
+        const update = () => { toTop.toggleAttribute('data-hidden', window.scrollY < window.innerHeight * 0.8); ticking = false; };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+        toTop.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0 });
+          document.getElementById('top')?.focus({ preventScroll: true });
+          history.replaceState(null, '', location.pathname + location.search);
+        });
+      }
+
       const bar = document.getElementById('action-bar');
       const watched = [document.getElementById('hero'), document.getElementById('contact')].filter(Boolean);
       if (!bar || !watched.length || !('IntersectionObserver' in window)) return;

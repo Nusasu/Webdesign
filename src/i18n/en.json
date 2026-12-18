@@ -14,7 +14,8 @@
     "footerNav": "Footer",
     "menu": "Menu",
     "language": "Language",
-    "opensNewTab": "opens in a new tab"
+    "opensNewTab": "opens in a new tab",
+    "toTop": "Back to top"
   },
   "nav": {
     "solutions": "Solutions",
