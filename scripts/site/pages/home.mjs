@@ -101,7 +101,7 @@ export function homeBody({ t, lang, root, testimonials, news, notes }) {
   return `
     <!-- 1. HERO -->
     <section id="hero" class="leaf-pattern overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20">
-      <div class="container-page grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
+      <div class="container-page grid items-center gap-12 lg:grid-cols-[2fr_1fr]">
         <div>
           <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
           <h1 class="mt-4 text-display">${rich(t.hero.title)}</h1>
